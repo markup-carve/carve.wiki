@@ -25,8 +25,8 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 
 | Repo | Package / Registry | Lang | Current | Target 0.1 | Pub | Notes |
 |---|---|---|---|---|---|---|
-| `carve-py` | PyPI (name TBD) | PyO3 | `0.1.0` | `0.1.0` | 🔒 | `carve` taken on PyPI → rename (e.g. `markup-carve` / `carve-lang`) before publish. |
-| `carve-rb` | RubyGems (name TBD) | magnus | `0.1.0` | `0.1.0` | 🔒 | `carve` squatted on RubyGems → rename before publish. |
+| `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` | `0.1.0` | 🔒 | `carve` taken on PyPI. **Proposed: `carve-lang`** (free on PyPI+RubyGems); import name stays `carve`. See name table below. |
+| `carve-rb` | RubyGems `carve-lang` | magnus | `0.1.0` | `0.1.0` | 🔒 | `carve` squatted on RubyGems. **Proposed: `carve-lang`** (free both); `require "carve"` unchanged. See name table below. |
 | `carve-go` | `pkg.go.dev/.../carve-go` | Go | git-tag | `0.1.0` | ⬚ | tag `v0.1.0`; Go proxy auto-indexes. embeds carve-rs wasm. |
 | `carve-wasm` | npm `@markup-carve/carve-wasm` | Rust→wasm | `0.1.0` | `0.1.0` | ⬚ | needs a `wasm-pack build` + publish workflow; README is a stub. |
 
@@ -69,6 +69,27 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 ## Not tagged / released
 
 `awesome-carve` (curated link list), `symfony-carve-demo` (demo app), `.github` (org meta), `carve-bench` (internal benchmarks).
+
+## Registry name collisions (PyPI / RubyGems)
+
+`carve` is already taken on **both** PyPI (an unrelated nested-data package) and RubyGems (an unrelated gem). The bindings need a distinct *distribution* name; the *import/require* name can stay `carve` (dist name != import name).
+
+Availability checked 2026-06-27:
+
+| Candidate | PyPI | RubyGems | Note |
+|---|---|---|---|
+| `carve` | ❌ taken | ❌ taken | — |
+| **`carve-lang`** | ✅ free | ✅ free | **recommended** — descriptive, consistent on both |
+| `markup-carve` | ✅ free | ✅ free | matches the GitHub org |
+| `carve-markup` | ✅ free | ✅ free | descriptive |
+| `carvelang` | ✅ free | ✅ free | compact |
+| `pycarve` | ✅ free | — | PyPI-idiomatic fallback |
+| `carve-py` | ✅ free | — | PyPI-idiomatic fallback |
+| `carve-rb` / `carve-ruby` / `rcarve` | — | ✅ free | RubyGems-idiomatic fallbacks |
+| `carveml` | ✅ free | ✅ free | avoid — reads as "carve ML" |
+
+Plan: publish carve-py + carve-rb as **`carve-lang`** on their registries (import/require stays `carve`). Update `pyproject.toml` `name` and the gemspec `spec.name` before first publish.
+
 
 ---
 *Generated 2026-06-27. Update the Current column as repos tag/publish; the policy above means a repo's Current can advance (patches) without touching the others.*
