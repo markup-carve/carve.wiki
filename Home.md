@@ -25,8 +25,8 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 
 | Repo | Package / Registry | Lang | Current | Target 0.1 | Pub | Notes |
 |---|---|---|---|---|---|---|
-| `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` | `0.1.0` | 🔒 | `carve` taken on PyPI. **Proposed: `carve-lang`** (free on PyPI+RubyGems); import name stays `carve`. See name table below. |
-| `carve-rb` | RubyGems `carve-lang` | magnus | `0.1.0` | `0.1.0` | 🔒 | `carve` squatted on RubyGems. **Proposed: `carve-lang`** (free both); `require "carve"` unchanged. See name table below. |
+| `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` | `0.1.0` | 🔒 | `carve` taken on PyPI. **Renamed → `carve-lang`** (PR merged; import name stays `carve`). See name table below. |
+| `carve-rb` | RubyGems `carve-lang` | magnus | `0.1.0` | `0.1.0` | 🔒 | `carve` squatted on RubyGems. **Renamed → `carve-lang`** (PR merged; `require "carve"` unchanged). See name table below. |
 | `carve-go` | `pkg.go.dev/.../carve-go` | Go | git-tag | `0.1.0` | ⬚ | tag `v0.1.0`; Go proxy auto-indexes. embeds carve-rs wasm. |
 | `carve-wasm` | npm `@markup-carve/carve-wasm` | Rust→wasm | `0.1.0` | `0.1.0` | ⬚ | needs a `wasm-pack build` + publish workflow; README is a stub. |
 
@@ -88,7 +88,7 @@ Availability checked 2026-06-27:
 | `carve-rb` / `carve-ruby` / `rcarve` | — | ✅ free | RubyGems-idiomatic fallbacks |
 | `carveml` | ✅ free | ✅ free | avoid — reads as "carve ML" |
 
-Plan: publish carve-py + carve-rb as **`carve-lang`** on their registries (import/require stays `carve`). Update `pyproject.toml` `name` and the gemspec `spec.name` before first publish.
+Done: carve-py `pyproject.toml` `name` and carve-rb gemspec `spec.name` are now `carve-lang` (import/require stays `carve`); ready to publish under that name.
 
 
 ---
