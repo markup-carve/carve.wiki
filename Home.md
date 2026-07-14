@@ -17,7 +17,7 @@ Legend - Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-nam
 |---|---|---|---|---|---|
 | `carve` | - (spec + docs; normative grammar+corpus) | EBNF/MD | **`0.1.0`** | n/a | **Released 2026-07-14: tag `0.1.0` + GitHub release.** The tag IS the normative snapshot (grammar + `tests/corpus` + `tests/corpus-optional`). `package.json` is `0.1.0`. No registry, no release workflow. |
 | `carve-js` | npm `@markup-carve/carve` | TS | `0.1.0` | ✅ | npm `0.1.0` live since 2026-07-14; GitHub release published the same day (it sat as a stale draft for hours after the tag - see Special cases). |
-| `carve-rs` | crates.io `carve-lang` (bin stays `carve`) | Rust | `0.1.0` (Cargo) | ⬚ | **Not published, not tagged.** GitHub release `0.1.0` is still a **draft**. Crate name `carve` is TAKEN on crates.io (unrelated `carve` 0.0.1), hence `carve-lang`; `[[bin]] name = "carve"` keeps the CLI name. |
+| `carve-rs` | crates.io `carve-lang` (bin stays `carve`) | Rust | `0.1.0` | ✅ | **crates.io `carve-lang` 0.1.0 live 2026-07-14** - manual first publish with a token (OIDC can't bootstrap a brand-new crate). **Not git-tagged; GitHub release `0.1.0` still a draft.** Crate name `carve` is TAKEN (unrelated `carve` 0.0.1), hence `carve-lang`; `[[bin]] name = "carve"` keeps the CLI name. |
 | `carve-php` | Packagist `markup-carve/carve-php` | PHP | `0.1.2` | ✅ | Tag-driven. Ahead of js/rs by patches - allowed, patches are per-repo. |
 
 ## Bindings (track core feature set, own cadence)
@@ -99,6 +99,12 @@ Hard-won during the first publishes. Read before tagging anything.
 - **npm write ops mask auth failures as 404.** `npm deprecate` without a session returns `404 Not Found - PUT ...` even though the package exists; logged in but without 2FA it returns the accurate `403 ... Two-factor authentication or granular access token with bypass 2fa enabled is required`. Pass `--otp=<code>` (or use a bypass-2FA granular token).
 - **Deprecating the old unscoped `carve-grammars` is still OPEN** (blocked on the 2FA step above): `npm deprecate carve-grammars "Renamed to @markup-carve/carve-grammars" --otp=<code>`.
 
+### crates.io
+
+- **Trusted Publishing cannot bootstrap a brand-new crate** (same wall as npm) - the trusted publisher is configured on the crate's crates.io Settings, which does not exist until the crate does. **First publish uses a `CARGO_REGISTRY_TOKEN`** (or a manual local `cargo publish`); afterward configure Trusted Publishing so future tags publish tokenlessly. `carve-rs release.yml` uses the token when the secret is set and falls back to OIDC otherwise.
+- **A manual local `cargo publish` does NOT run the release workflow** (which triggers on a tag), so it leaves the GitHub release a draft and creates no tag - both must then be done by hand. Prefer the tag path so crates.io + the GitHub release happen together.
+- **The `tests/spec` submodule is not needed to publish.** `Cargo.toml` `include` whitelists only `src` + meta and there is no `build.rs`, so the corpus never ships and `cargo publish` builds without it; it is only for `cargo test`.
+
 ### GitHub releases
 
 - **A `--draft` release stays invisible until someone publishes it - even when the tag and the registry publish already happened.** `carve-js` 0.1.0 was tagged, npm-published, and *still* showed no release for hours because the draft was never flipped. `carve-rs` 0.1.0 is in that state right now (draft, and additionally no tag). Check `gh release list` for `Draft` after any release round.
@@ -120,7 +126,7 @@ Hard-won during the first publishes. Read before tagging anything.
 
 ## Open release work
 
-1. **carve-rs 0.1.0** - draft release, no tag, not on crates.io as `carve-lang`. The only core engine not released.
+1. **carve-rs 0.1.0** - **crates.io `carve-lang` 0.1.0 published** (2026-07-14, manual token bootstrap). Remaining: the GitHub release is still a **draft** and there is **no git tag**; configure crates.io Trusted Publishing so future releases are tag-only.
 2. **carve-py 0.1.0** - not on PyPI as `carve-lang`; blocks `mkdocs-carve`.
 3. **carve-go / carve-wasm** - untagged; carve-wasm has no publish workflow.
 4. **Deprecate unscoped `carve-grammars`** on npm (needs OTP).
