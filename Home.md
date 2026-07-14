@@ -17,7 +17,7 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 | Repo | Package / Registry | Lang | Current | Target 0.1 | Pub | Notes |
 |---|---|---|---|---|---|---|
 | `carve` | — (spec + docs; normative grammar+corpus) | EBNF/MD | `0.0.0` | **`0.1.0`** | ⬚ | the `v0.1` tag IS the normative snapshot (carve#65 P0). bump `package.json` off `0.0.0`. |
-| `carve-js` | npm `@markup-carve/carve` | TS | `0.1.0` | `0.1.0` | ⬚ | oracle. publishConfig ready; just tag + `npm publish`. |
+| `carve-js` | npm `@markup-carve/carve` | TS | `0.1.0` | `0.1.0` | ✅ | **published `@markup-carve/carve@0.1.0` 2026-07-14** via `NPM_TOKEN` (OIDC couldn't bootstrap a brand-new scope — see Special cases). |
 | `carve-rs` | crates.io `carve` | Rust | `0.1.0` | `0.1.0` | ⬚ | crate name appears free; `cargo publish`. |
 | `carve-php` | Packagist `markup-carve/carve-php` | PHP | git-tag | `0.1.0` | ⬚ | composer.json has no `version` (tag-driven). tag `v0.1.0` + register on Packagist. |
 
@@ -35,7 +35,7 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 | Repo | Package / Registry | Lang | Current | Target 0.1 | Pub | Notes |
 |---|---|---|---|---|---|---|
 | `carve-components` | npm `carve-components` | React/Vue | `0.1.0` | `0.1.0` | ⬚ | `file:` dep + LICENSE fix in flight. consider `@markup-carve/` scope. |
-| `carve-grammars` | npm `carve-grammars` | Prism/hljs/tiptap | `0.3.0`→`0.1.0` | `0.1.0` | ⬚ | reset 0.3→0.1 in flight (PR #14); never published. |
+| `carve-grammars` | npm `carve-grammars` (unscoped) | Prism/hljs/tiptap | `0.1.1` | `0.1.0` | ✅ | **published `carve-grammars@0.1.1`** — but **unscoped, under the personal `dereuromark` account**, not `@markup-carve/*`. Naming inconsistency; see Special cases. |
 | `carve-lsp` | npm `@markup-carve/carve-lsp`(?) | TS | `0.1.0` | `0.1.0` | ⬚ | language server. |
 
 ## Editors
@@ -62,7 +62,7 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 | `hugo-carve` | `pkg.go.dev` | git-tag | `0.1.0` | ⬚ | wraps carve-go. |
 | `mkdocs-carve` | PyPI | (pyproject) | `0.1.0` | ⬚ | wraps carve-py (floating `git+main`). |
 | `symfony-carve` | Packagist | git-tag | `0.1.0` | ⬚ | wraps carve-php. |
-| `shopware-carve` | Packagist | `0.1.0` | `0.1.0` | ⬚ | |
+| `shopware-carve` | Packagist / GH release ZIP / Shopware Store | `0.1.0` | `0.1.0` | ✅ | **GitHub release `0.1.0` + `ShopwareCarve-0.1.0.zip` published 2026-07-14.** Not yet on Packagist (submit once) or the Shopware Store (needs account secrets). Needed carve-js on npm first. |
 | `wp-carve` | (WP plugin) | header | `0.1.0` | ⬚ | version in plugin header. |
 | `jekyll-carve` | RubyGems | gemspec | `0.1.0` | ⬚ | |
 
@@ -90,6 +90,32 @@ Availability checked 2026-06-27:
 
 Done: carve-py `pyproject.toml` `name` and carve-rb gemspec `spec.name` are now `carve-lang` (import/require stays `carve`); ready to publish under that name.
 
+## Special cases (release gotchas)
+
+Hard-won during the first publishes. Read before tagging anything.
+
+### npm scoping and first publish
+
+- **Core JS package is scoped: `@markup-carve/carve`** (org `markup-carve` is owned on npm). The org *name* reads as "not available" in npm's signup suggestion box, but the org exists and publishing under the scope works.
+- **`carve-grammars` is UNSCOPED, under the personal `dereuromark` account** — inconsistent with the scoped `@markup-carve/carve`. It is already published (`0.1.1`) and consumed (docs shiki kit), so renaming it is a breaking change; leave it. **Convention going forward: new npm packages publish under `@markup-carve/*`.** Optionally later publish `@markup-carve/grammars` and `npm deprecate carve-grammars` pointing at it.
+- **OIDC Trusted Publishing cannot bootstrap a brand-new scoped package.** The first `npm publish` of a name that does not yet exist fails with `404 PUT …/@markup-carve/<pkg>` under OIDC. **Use a classic `NPM_TOKEN` for the first publish** (granular token, read+write on the `@markup-carve` scope, set as a repo secret; publish step uses `NODE_AUTH_TOKEN`). Switch back to OIDC for later releases once the package exists. Note: a granular token can only be scoped to the **scope** for a not-yet-existing package, not to the (nonexistent) package name.
+
+### Release ordering (dependency chain)
+
+- **Consumers that bundle carve-js at build time must have `@markup-carve/carve` on npm first.** `shopware-carve` (admin live preview), `eleventy-carve`, `carve-wysiwyg`, etc. run `npm install` during their build/package step; if carve-js is not on npm, that step 404s. **Publish carve-js before any JS-consuming integration.**
+
+### GitHub release body / deploy
+
+- **Keep release notes in the repo, not only on the release object.** e.g. `.github/release-notes/<version>.md` fed to `softprops/action-gh-release` via `body_path`. A deleted or rebuilt release then loses nothing, and a bare tag yields a fully-populated release. (Pattern documented in `shopware-carve/RELEASING.md`.)
+- **The tag drives the deploy, so the notes must exist before/at tag time.** `softprops` attaches the ZIP to an existing release for the tag and preserves its body; if none exists it creates an empty one.
+- **Never `gh release delete` mid-flow.** Fix and re-run (`gh run rerun <id>`). A re-run replays the workflow **as of the tagged commit** — if the fix landed after the tag, move the tag (`git push origin :refs/tags/X.Y.Z`, re-tag on updated `main`, push).
+
+### Shopware-specific
+
+- `shopware-cli extension validate` requires `composer.json` `extra.description` (en-GB **and** de-DE) to be **150-185 characters**.
+- Store upload needs `CHANGELOG_en-GB.md` in store format (`# X.Y.Z` headings) inside the ZIP.
+- The ZIP is built by `shopware-cli extension zip`; its contents are controlled by **`.sw-zip-blacklist`**, NOT by `.gitattributes export-ignore` (that only affects the Composer/Packagist tarball).
+- The `version` field in `composer.json` is the plugin version Shopware reads (unlike plain Composer libs where the git tag drives it).
 
 ---
-*Generated 2026-06-27. Update the Current column as repos tag/publish; the policy above means a repo's Current can advance (patches) without touching the others.*
+*Generated 2026-06-27; last updated 2026-07-14 (carve-js + carve-grammars + shopware-carve published; Special cases added). Update the Current column as repos tag/publish; the policy above means a repo's Current can advance (patches) without touching the others.*
