@@ -65,7 +65,7 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 | `mkdocs-carve` | PyPI | (pyproject) | `0.1.0` | ⬚ | wraps carve-py (floating `git+main`). |
 | `symfony-carve` | Packagist `markup-carve/symfony-carve` | `0.1.1` | `0.1.0` | ✅ | **published on Packagist (0.1.1).** Wraps carve-php. |
 | `laravel-carve` | Packagist `markup-carve/laravel-carve` | `0.1.2` | — | ✅ | **published on Packagist (0.1.2).** Wraps carve-php. New; not in original map. |
-| `shopware-carve` | Packagist / GH release ZIP / Shopware Store | `0.1.0` | `0.1.0` | ✅ | **GitHub release `0.1.0` + `ShopwareCarve-0.1.0.zip` published 2026-07-14.** Not yet on Packagist (submit once) or the Shopware Store (needs account secrets). Needed carve-js on npm first. |
+| `shopware-carve` | Packagist `markup-carve/shopware-carve` / GH release ZIP / Shopware Store | `0.1.0` | `0.1.0` | ✅ | **Packagist (0.1.0) + GitHub release + `ShopwareCarve-0.1.0.zip` published 2026-07-14.** Shopware Store upload still pending (needs account secrets). Needed carve-js on npm first. |
 | `wp-carve` | WP.org (slug `carve-markup`) | `0.1.2` | `0.1.0` | ⬚ | **GH releases through `0.1.2` (+ `0.1.3` draft);** WP.org publish status unverified. Version in plugin header. |
 | `jekyll-carve` | RubyGems | gemspec | `0.1.0` | ⬚ | |
 
