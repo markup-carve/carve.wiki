@@ -19,14 +19,14 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 | `carve` | — (spec + docs; normative grammar+corpus) | EBNF/MD | `0.0.0` | **`0.1.0`** | ⬚ | the `v0.1` tag IS the normative snapshot (carve#65 P0). bump `package.json` off `0.0.0`. |
 | `carve-js` | npm `@markup-carve/carve` | TS | `0.1.0` | `0.1.0` | ✅ | **published `@markup-carve/carve@0.1.0` 2026-07-14** via `NPM_TOKEN` (OIDC couldn't bootstrap a brand-new scope — see Special cases). |
 | `carve-rs` | crates.io `carve` | Rust | `0.1.0` | `0.1.0` | ⬚ | crate name appears free; `cargo publish`. |
-| `carve-php` | Packagist `markup-carve/carve-php` | PHP | git-tag | `0.1.0` | ⬚ | composer.json has no `version` (tag-driven). tag `v0.1.0` + register on Packagist. |
+| `carve-php` | Packagist `markup-carve/carve-php` | PHP | `0.1.2` | `0.1.0`+ | ✅ | **published on Packagist (0.1.2).** Tag-driven; has advanced by patches ahead of js/rs (allowed - patches are per-repo). |
 
 ## Bindings (track core feature set, own cadence)
 
 | Repo | Package / Registry | Lang | Current | Target 0.1 | Pub | Notes |
 |---|---|---|---|---|---|---|
-| `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` | `0.1.0` | 🔒 | `carve` taken on PyPI. **Renamed → `carve-lang`** (PR merged; import name stays `carve`). See name table below. |
-| `carve-rb` | RubyGems `carve-lang` | magnus | `0.1.0` | `0.1.0` | 🔒 | `carve` squatted on RubyGems. **Renamed → `carve-lang`** (PR merged; `require "carve"` unchanged). See name table below. |
+| `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` | `0.1.0` | ⬚ | renamed → `carve-lang` (import stays `carve`). **Not yet on PyPI** (`carve-lang` 404). Ready to publish. |
+| `carve-rb` | RubyGems `carve-lang` | magnus | `0.1.0` | `0.1.0` | ✅ | **published on RubyGems as `carve-lang` (0.1.0);** `require "carve"` unchanged. |
 | `carve-go` | `pkg.go.dev/.../carve-go` | Go | git-tag | `0.1.0` | ⬚ | tag `v0.1.0`; Go proxy auto-indexes. embeds carve-rs wasm. |
 | `carve-wasm` | npm `@markup-carve/carve-wasm` | Rust→wasm | `0.1.0` | `0.1.0` | ⬚ | needs a `wasm-pack build` + publish workflow; README is a stub. |
 
@@ -37,12 +37,14 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 | `carve-components` | npm `carve-components` | React/Vue | `0.1.0` | `0.1.0` | ⬚ | `file:` dep + LICENSE fix in flight. consider `@markup-carve/` scope. |
 | `carve-grammars` | npm `carve-grammars` (unscoped) | Prism/hljs/tiptap | `0.1.1` | `0.1.0` | ✅ | **published `carve-grammars@0.1.1`** — but **unscoped, under the personal `dereuromark` account**, not `@markup-carve/*`. Naming inconsistency; see Special cases. |
 | `carve-lsp` | npm `@markup-carve/carve-lsp`(?) | TS | `0.1.0` | `0.1.0` | ⬚ | language server. |
+| `carve-php-media-embed` | Packagist `markup-carve/carve-php-media-embed` | PHP | `0.1.1` | — | ✅ | **published on Packagist (0.1.1).** New library; not in the original map. |
+| `carve-hexapdf` | RubyGems (unpublished) | Ruby | `0.1.0` | — | ⬚ | GH release `v0.1.0`; **not on RubyGems.** Carve → PDF via HexaPDF. New; not in original map. |
 
 ## Editors
 
 | Repo | Marketplace | Current | Target 0.1 | Pub | Notes |
 |---|---|---|---|---|---|
-| `intellij-carve` | JetBrains | **`0.1.1`** | (own cadence) | ✅ | **published 0.1.0 + 0.1.1** — the per-repo-patch precedent. |
+| `intellij-carve` | JetBrains | **`0.1.2`** | (own cadence) | ✅ | **published 0.1.0 + 0.1.1 + 0.1.2** — the per-repo-patch precedent. |
 | `vscode-carve` | VS Code Marketplace | `0.1.0` | `0.1.0` | ⬚ | manifest 0.1.0; no VSIX published yet. |
 | `tree-sitter-carve` | npm/crates | `0.1.0` | `0.1.0` | ⬚ | grammar root for helix/zed/vim-treesitter. |
 | `zed-carve` | Zed extensions | `0.1.0` | `0.1.0` | ⬚ | |
@@ -61,14 +63,15 @@ Legend — Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-n
 | `carve-wysiwyg` | npm | `0.1.0` | `0.1.0` | ⬚ | Tiptap editor; CI/Pages fix in flight. |
 | `hugo-carve` | `pkg.go.dev` | git-tag | `0.1.0` | ⬚ | wraps carve-go. |
 | `mkdocs-carve` | PyPI | (pyproject) | `0.1.0` | ⬚ | wraps carve-py (floating `git+main`). |
-| `symfony-carve` | Packagist | git-tag | `0.1.0` | ⬚ | wraps carve-php. |
+| `symfony-carve` | Packagist `markup-carve/symfony-carve` | `0.1.1` | `0.1.0` | ✅ | **published on Packagist (0.1.1).** Wraps carve-php. |
+| `laravel-carve` | Packagist `markup-carve/laravel-carve` | `0.1.2` | — | ✅ | **published on Packagist (0.1.2).** Wraps carve-php. New; not in original map. |
 | `shopware-carve` | Packagist / GH release ZIP / Shopware Store | `0.1.0` | `0.1.0` | ✅ | **GitHub release `0.1.0` + `ShopwareCarve-0.1.0.zip` published 2026-07-14.** Not yet on Packagist (submit once) or the Shopware Store (needs account secrets). Needed carve-js on npm first. |
-| `wp-carve` | (WP plugin) | header | `0.1.0` | ⬚ | version in plugin header. |
+| `wp-carve` | WP.org (slug `carve-markup`) | `0.1.2` | `0.1.0` | ⬚ | **GH releases through `0.1.2` (+ `0.1.3` draft);** WP.org publish status unverified. Version in plugin header. |
 | `jekyll-carve` | RubyGems | gemspec | `0.1.0` | ⬚ | |
 
 ## Not tagged / released
 
-`awesome-carve` (curated link list), `symfony-carve-demo` (demo app), `.github` (org meta), `carve-bench` (internal benchmarks).
+`awesome-carve` (curated link list), `symfony-carve-demo` and `laravel-carve-demo` (demo apps), `.github` (org meta), `carve-bench` (internal benchmarks).
 
 ## Registry name collisions (PyPI / RubyGems)
 
@@ -118,4 +121,4 @@ Hard-won during the first publishes. Read before tagging anything.
 - The `version` field in `composer.json` is the plugin version Shopware reads (unlike plain Composer libs where the git tag drives it).
 
 ---
-*Generated 2026-06-27; last updated 2026-07-14 (carve-js + carve-grammars + shopware-carve published; Special cases added). Update the Current column as repos tag/publish; the policy above means a repo's Current can advance (patches) without touching the others.*
+*Generated 2026-06-27; last full audit 2026-07-14 - reconciled every repo against its actual latest tag/release + registry status. Newly reflected: carve-js (npm), carve-rb (RubyGems carve-lang), carve-php 0.1.2, symfony-carve 0.1.1, intellij-carve 0.1.2, wp-carve 0.1.2, shopware-carve 0.1.0, carve-grammars 0.1.1; added carve-php-media-embed, laravel-carve, carve-hexapdf; Special cases section added. Update the Current column as repos tag/publish; the policy above means a repo's Current can advance (patches) without touching the others.*
