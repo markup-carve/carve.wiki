@@ -17,7 +17,7 @@ Legend - Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-nam
 |---|---|---|---|---|---|
 | `carve` | - (spec + docs; normative grammar+corpus) | EBNF/MD | **`0.1.0`** | n/a | **Released 2026-07-14: tag `0.1.0` + GitHub release.** The tag IS the normative snapshot (grammar + `tests/corpus` + `tests/corpus-optional`). `package.json` is `0.1.0`. No registry, no release workflow. |
 | `carve-js` | npm `@markup-carve/carve` | TS | `0.1.0` | ✅ | npm `0.1.0` live since 2026-07-14; GitHub release published the same day (it sat as a stale draft for hours after the tag - see Special cases). |
-| `carve-rs` | crates.io `carve-lang` (bin stays `carve`) | Rust | `0.1.0` | ✅ | **crates.io `carve-lang` 0.1.0 live 2026-07-14** - manual first publish with a token (OIDC can't bootstrap a brand-new crate). **Not git-tagged; GitHub release `0.1.0` still a draft.** Crate name `carve` is TAKEN (unrelated `carve` 0.0.1), hence `carve-lang`; `[[bin]] name = "carve"` keeps the CLI name. |
+| `carve-rs` | crates.io `carve-lang` (bin stays `carve`) | Rust | `0.1.0` | ✅ | **Fully released 2026-07-14: crates.io `carve-lang` 0.1.0 + tag `0.1.0` + GitHub release.** First publish was manual (OIDC can't bootstrap a new crate); publishing the draft created the tag, which re-ran the workflow - it fails harmlessly on "crate already exists". Crate name `carve` is TAKEN (unrelated `carve` 0.0.1), hence `carve-lang`; `[[bin]] name = "carve"` keeps the CLI name. |
 | `carve-php` | Packagist `markup-carve/carve-php` | PHP | `0.1.2` | ✅ | Tag-driven. Ahead of js/rs by patches - allowed, patches are per-repo. |
 
 ## Bindings (track core feature set, own cadence)
@@ -107,7 +107,7 @@ Hard-won during the first publishes. Read before tagging anything.
 
 ### GitHub releases
 
-- **A `--draft` release stays invisible until someone publishes it - even when the tag and the registry publish already happened.** `carve-js` 0.1.0 was tagged, npm-published, and *still* showed no release for hours because the draft was never flipped. `carve-rs` 0.1.0 is in that state right now (draft, and additionally no tag). Check `gh release list` for `Draft` after any release round.
+- **A `--draft` release stays invisible until someone publishes it - even when the tag and the registry publish already happened.** `carve-js` 0.1.0 was tagged, npm-published, and *still* showed no release for hours because the draft was never flipped; `carve-rs` 0.1.0 sat the same way (draft + no tag) after its manual `cargo publish` until the draft was flipped. Check `gh release list` for `Draft` after any release round.
 - **Keep release notes in the repo, not only on the release object.** e.g. `.github/release-notes/<version>.md` fed to `softprops/action-gh-release` via `body_path`. A deleted or rebuilt release then loses nothing. (Pattern documented in `shopware-carve/RELEASING.md`.)
 - **The tag drives the deploy, so the notes must exist before/at tag time.**
 - **Never `gh release delete` mid-flow.** Fix and re-run (`gh run rerun <id>`). A re-run replays the workflow **as of the tagged commit** - if the fix landed after the tag, move the tag (`git push origin :refs/tags/X.Y.Z`, re-tag on updated `main`, push).
@@ -126,7 +126,7 @@ Hard-won during the first publishes. Read before tagging anything.
 
 ## Open release work
 
-1. **carve-rs 0.1.0** - **crates.io `carve-lang` 0.1.0 published** (2026-07-14, manual token bootstrap). Remaining: the GitHub release is still a **draft** and there is **no git tag**; configure crates.io Trusted Publishing so future releases are tag-only.
+1. **carve-rs 0.1.0** - ✅ DONE (crates.io `carve-lang` 0.1.0 + tag + GitHub release). Follow-up: confirm crates.io Trusted Publishing is configured so `0.1.1` publishes tag-only without the token/dup-run dance.
 2. **carve-py 0.1.0** - not on PyPI as `carve-lang`; blocks `mkdocs-carve`.
 3. **carve-go / carve-wasm** - untagged; carve-wasm has no publish workflow.
 4. **Deprecate unscoped `carve-grammars`** on npm (needs OTP).
