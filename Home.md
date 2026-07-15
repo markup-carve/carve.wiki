@@ -9,14 +9,14 @@ Canonical version + release-status table for every taggable repo in the `markup-
 - **Satellites** (bindings, editors, integrations) track the core feature set but version on their own cadence - they may patch or add features between core minors.
 - **Pre-1.0:** breaking changes may land in a minor (`0.x`) per SemVer's 0.x clause. 1.0 is targeted once the spec is declared stable (see carve#65).
 
-Legend - Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-name blocked · n/a no registry (git tag is the artifact).
+Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release done, registry publish pending) · ⬚ unpublished · 🔒 registry-name blocked · n/a no registry (git tag is the artifact).
 
 ## Core (lockstep on the normative snapshot)
 
 | Repo | Package / Registry | Lang | Current | Pub | Notes |
 |---|---|---|---|---|---|
 | `carve` | - (spec + docs; normative grammar+corpus) | EBNF/MD | **`0.1.0`** | n/a | **Released 2026-07-14: tag `0.1.0` + GitHub release.** The tag IS the normative snapshot (grammar + `tests/corpus` + `tests/corpus-optional`). `package.json` is `0.1.0`. No registry, no release workflow. |
-| `carve-js` | npm `@markup-carve/carve` | TS | `0.1.0` | ✅ | npm `0.1.0` live since 2026-07-14; GitHub release published the same day (it sat as a stale draft for hours after the tag - see Special cases). |
+| `carve-js` | npm `@markup-carve/carve` | TS | **`0.1.1`** | ✅ | npm `0.1.1` live 2026-07-15 (bare tag `0.1.1` + GitHub release). 0.1.1 ships the `emoji`→`symbol` rename and the `carve lint --from-djot` gate (`MigrationWarning.category`; default lint hides Djot-semantic shifts like `_x_`/`~x~`/`{=x=}`). 0.1.0 shipped 2026-07-14. |
 | `carve-rs` | crates.io `carve-lang` (bin stays `carve`) | Rust | `0.1.0` | ✅ | **Fully released 2026-07-14: crates.io `carve-lang` 0.1.0 + tag `0.1.0` + GitHub release.** First publish was manual (OIDC can't bootstrap a new crate); publishing the draft created the tag, which re-ran the workflow - it fails harmlessly on "crate already exists". Crate name `carve` is TAKEN (unrelated `carve` 0.0.1), hence `carve-lang`; `[[bin]] name = "carve"` keeps the CLI name. |
 | `carve-php` | Packagist `markup-carve/carve-php` | PHP | `0.1.2` | ✅ | Tag-driven. Ahead of js/rs by patches - allowed, patches are per-repo. |
 
@@ -37,7 +37,7 @@ Legend - Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-nam
 |---|---|---|---|---|---|
 | `carve-grammars` | npm `@markup-carve/carve-grammars` | Prism/hljs/TextMate/Tiptap | **`0.1.2`** | ✅ | **Renamed to the org scope and published 2026-07-14** (provenance, via the `v*` tag workflow). The old unscoped `carve-grammars` stops at `0.1.1`; deprecation pending - see Special cases. Consumers (carve docs, carve-wysiwyg) already import the scoped name. |
 | `carve-components` | npm `@markup-carve/carve-components` | React/Vue | `0.1.0` (manifest) | ⬚ | Manifest already scoped; never published, no tag. |
-| `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | `0.1.0` (manifest) | ⬚ | Never published, no tag. |
+| `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | `0.1.0` | ✅ | **Published 2026-07-15: npm `@markup-carve/carve-lsp` 0.1.0 + tag `v0.1.0` + GitHub release.** Depends on npm `@markup-carve/carve@^0.1.1` (switched off the git-sha dep so it installs self-contained). First publish failed `ENEEDAUTH` - `NPM_TOKEN` was missing on the repo; set org-wide, then `gh run rerun`. release.yml aligned to carve-js (NPM_TOKEN, no `--provenance`). Publishing it unblocked `zed-carve` (installs carve-lsp from npm). |
 | `carve-php-media-embed` | Packagist `markup-carve/carve-php-media-embed` | PHP | `0.1.1` | ✅ | |
 | `carve-hexapdf` | RubyGems (unpublished) | Ruby | `0.1.0` | ⬚ | Tag + GitHub release `v0.1.0`, but **not on RubyGems** (404). Carve → PDF via HexaPDF. |
 
@@ -46,7 +46,7 @@ Legend - Published: ✅ live on registry · ⬚ unpublished · 🔒 registry-nam
 | Repo | Marketplace | Current | Pub | Notes |
 |---|---|---|---|---|
 | `intellij-carve` | JetBrains | `0.1.2` | ✅ | The per-repo-patch precedent (0.1.0 → 0.1.1 → 0.1.2). |
-| `vscode-carve` | VS Code Marketplace | `0.1.0` (manifest) | ⬚ | Marketplace listing 404s - no VSIX published, no tag. |
+| `vscode-carve` | VS Code Marketplace + Open VSX | `0.1.0` | ◑ | **Tag `v0.1.0` + GitHub release 2026-07-15 with the `.vsix` attached** (installable now). Publisher id `markup-carve`. Marketplace + Open VSX publish still PENDING credentials: needs `VSCE_PAT` (Marketplace-scoped Azure DevOps PAT) and `OVSX_PAT` + a claimed `markup-carve` Open VSX namespace. release.yml packages WITH deps (extension is not bundled - preview imports carve, LSP loads from node_modules; `--no-dependencies` shipped a broken vsix) and guards each publish step on its token so tagging is safe without the PATs. Web drag-drop upload hit `Value cannot be null. Parameter name: v1` (flaky uploader / fresh-publisher provisioning - retry, or use `vsce publish` CLI). |
 | `tree-sitter-carve` | npm `tree-sitter-carve` (unscoped by convention) | `0.1.0` (manifest) | ⬚ | Grammar root for helix/zed/vim-treesitter. Not on npm, no tag. |
 | `zed-carve` | Zed extensions | untagged | ⬚ | |
 | `helix-carve` | (config repo) | untagged | ⬚ | `languages.toml` only. |
@@ -111,6 +111,8 @@ Hard-won during the first publishes. Read before tagging anything.
 - **Keep release notes in the repo, not only on the release object.** e.g. `.github/release-notes/<version>.md` fed to `softprops/action-gh-release` via `body_path`. A deleted or rebuilt release then loses nothing. (Pattern documented in `shopware-carve/RELEASING.md`.)
 - **The tag drives the deploy, so the notes must exist before/at tag time.**
 - **Never `gh release delete` mid-flow.** Fix and re-run (`gh run rerun <id>`). A re-run replays the workflow **as of the tagged commit** - if the fix landed after the tag, move the tag (`git push origin :refs/tags/X.Y.Z`, re-tag on updated `main`, push).
+- **Tag prefix is per-repo - ALWAYS read the target repo's `release.yml` `on.push.tags` glob before tagging.** The org is inconsistent: `carve-js` matches **bare** `[0-9]+.[0-9]+.[0-9]+` (tag `0.1.1`, no `v`), while `carve-lsp` matches `v[0-9]+.[0-9]+.[0-9]+` and `vscode-carve` matches `v*` (tag `v0.1.0`). Push the wrong prefix and the tag lands but the release workflow **never fires** - a silent no-op (hit 2026-07-15: pushed `v0.1.1` to carve-js, no publish; retagged bare `0.1.1`).
+- **A first-ever publish needs its registry token present as a repo/org secret.** carve-lsp's first npm publish died `ENEEDAUTH` with an empty `NODE_AUTH_TOKEN` because `NPM_TOKEN` was never added to that repo (set it org-wide, then `gh run rerun`). Marketplace publishes likewise need `VSCE_PAT`/`OVSX_PAT`. Guard publish steps on `env.<TOKEN> != ''` so a tag stays green before the secret exists.
 
 ### Release ordering (dependency chain)
 
@@ -132,6 +134,9 @@ Hard-won during the first publishes. Read before tagging anything.
 4. **Deprecate unscoped `carve-grammars`** on npm (needs OTP).
 5. **carve-hexapdf** - released on GitHub, not on RubyGems.
 6. **Symbol downstream bumps (carve#258)** - the four rs-backed bindings, the docs playground's vendored wasm, and a tiptap serializer check.
+7. **vscode-carve Marketplace + Open VSX publish** - tag/GitHub release done (vsix attached); needs `VSCE_PAT` + the `markup-carve` Marketplace publisher, and `OVSX_PAT` + a claimed Open VSX namespace. Then tag re-publishes automatically.
 
 ---
+*Updated 2026-07-15: `carve-js` 0.1.1 (npm + release: `emoji`→`symbol` rename + `carve lint --from-djot` gate); `carve-lsp` 0.1.0 first-published to npm (+ tag `v0.1.0` + release, unblocks zed-carve); `vscode-carve` `v0.1.0` tag + GitHub release with the vsix attached (Marketplace/Open VSX publish pending PATs). Added release gotchas: per-repo tag-prefix glob (bare vs `v`), first-publish token presence, and publish-step token guards.*
+
 *Last full audit 2026-07-14: every row re-verified against the actual tag/release and a live registry query (npm, crates.io, PyPI, RubyGems, Packagist, WP.org). Corrections made in this pass: `carve` is released (was listed `0.0.0`/unpublished); `carve-grammars` is now `@markup-carve/carve-grammars` 0.1.2 (was "leave it unscoped"); the `carve` crate name is NOT free (was "appears free"); `wp-carve` IS live on WP.org 0.1.2 (was "unverified"); `carve-rs` release is a draft with no tag (was implied ready).*
