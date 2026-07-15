@@ -45,14 +45,14 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 
 | Repo | Marketplace | Current | Pub | Notes |
 |---|---|---|---|---|
-| `intellij-carve` | JetBrains | `0.1.2` | ✅ | The per-repo-patch precedent (0.1.0 → 0.1.1 → 0.1.2). |
+| `intellij-carve` | JetBrains | `0.1.3` | ✅ | Per-repo-patch precedent (0.1.0 → 0.1.1 → 0.1.2 → 0.1.3). **0.1.3 tag = the rebuilt LSP bundle carrying the `carve lint --from-djot` gate** (carve-lsp 156681d / carve-js e28acbf). Grammar (adapted TextMate) already has deflist-term + alignment. |
 | `vscode-carve` | VS Code Marketplace + Open VSX | `0.1.0` | ◑ | **Tag `v0.1.0` + GitHub release 2026-07-15 with the `.vsix` attached** (installable now). Publisher id `markup-carve`. Marketplace + Open VSX publish still PENDING credentials: needs `VSCE_PAT` (Marketplace-scoped Azure DevOps PAT) and `OVSX_PAT` + a claimed `markup-carve` Open VSX namespace. release.yml packages WITH deps (extension is not bundled - preview imports carve, LSP loads from node_modules; `--no-dependencies` shipped a broken vsix) and guards each publish step on its token so tagging is safe without the PATs. Web drag-drop upload hit `Value cannot be null. Parameter name: v1` (flaky uploader / fresh-publisher provisioning - retry, or use `vsce publish` CLI). |
 | `tree-sitter-carve` | npm `tree-sitter-carve` (unscoped by convention) | `0.1.0` (manifest) | ⬚ | Grammar root for helix/zed/vim-treesitter. Not on npm, no tag. |
 | `zed-carve` | Zed extensions | `0.1.0` | ◑ | **Tag `v0.1.0` + GitHub release 2026-07-15.** Registry submission PR open at [zed-industries/extensions#6830](https://github.com/zed-industries/extensions/pull/6830) (submodule `extensions/carve` pinned to the v0.1.0 commit + `extensions.toml` entry; awaiting Zed-team review/merge to go live). id `carve` (free). Deps current: `zed_extension_api 0.7.0`, grammar rev = tree-sitter-carve HEAD. Installs `@markup-carve/carve-lsp` from npm at runtime. Zed publishing = PR to zed-industries/extensions (fork + git submodule + sorted `extensions.toml` via `node src/sort-extensions.js` after `pnpm install`), NOT a tag/marketplace upload. |
 | `helix-carve` | (config repo) | untagged | ⬚ | `languages.toml` only. |
 | `vim-carve` | (git plugin) | untagged | ⬚ | Tag-installed (vim-plug etc.). |
 | `emacs-carve` | MELPA(?) | untagged | ⬚ | |
-| `sublime-carve` | Package Control | untagged | ⬚ | |
+| `sublime-carve` | Package Control | untagged | ⬚ | `Carve.sublime-syntax`. Grammar synced to canonical 2026-07-15: added deflist-term `::` + table alignment-colon scopes (sublime#6). Not tagged/published. |
 
 ## Integrations
 
