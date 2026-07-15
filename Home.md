@@ -48,7 +48,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 | `intellij-carve` | JetBrains | `0.1.2` | ✅ | The per-repo-patch precedent (0.1.0 → 0.1.1 → 0.1.2). |
 | `vscode-carve` | VS Code Marketplace + Open VSX | `0.1.0` | ◑ | **Tag `v0.1.0` + GitHub release 2026-07-15 with the `.vsix` attached** (installable now). Publisher id `markup-carve`. Marketplace + Open VSX publish still PENDING credentials: needs `VSCE_PAT` (Marketplace-scoped Azure DevOps PAT) and `OVSX_PAT` + a claimed `markup-carve` Open VSX namespace. release.yml packages WITH deps (extension is not bundled - preview imports carve, LSP loads from node_modules; `--no-dependencies` shipped a broken vsix) and guards each publish step on its token so tagging is safe without the PATs. Web drag-drop upload hit `Value cannot be null. Parameter name: v1` (flaky uploader / fresh-publisher provisioning - retry, or use `vsce publish` CLI). |
 | `tree-sitter-carve` | npm `tree-sitter-carve` (unscoped by convention) | `0.1.0` (manifest) | ⬚ | Grammar root for helix/zed/vim-treesitter. Not on npm, no tag. |
-| `zed-carve` | Zed extensions | untagged | ⬚ | |
+| `zed-carve` | Zed extensions | `0.1.0` | ◑ | **Tag `v0.1.0` + GitHub release 2026-07-15.** Registry submission PR open at [zed-industries/extensions#6830](https://github.com/zed-industries/extensions/pull/6830) (submodule `extensions/carve` pinned to the v0.1.0 commit + `extensions.toml` entry; awaiting Zed-team review/merge to go live). id `carve` (free). Deps current: `zed_extension_api 0.7.0`, grammar rev = tree-sitter-carve HEAD. Installs `@markup-carve/carve-lsp` from npm at runtime. Zed publishing = PR to zed-industries/extensions (fork + git submodule + sorted `extensions.toml` via `node src/sort-extensions.js` after `pnpm install`), NOT a tag/marketplace upload. |
 | `helix-carve` | (config repo) | untagged | ⬚ | `languages.toml` only. |
 | `vim-carve` | (git plugin) | untagged | ⬚ | Tag-installed (vim-plug etc.). |
 | `emacs-carve` | MELPA(?) | untagged | ⬚ | |
@@ -114,6 +114,13 @@ Hard-won during the first publishes. Read before tagging anything.
 - **Tag prefix is per-repo - ALWAYS read the target repo's `release.yml` `on.push.tags` glob before tagging.** The org is inconsistent: `carve-js` matches **bare** `[0-9]+.[0-9]+.[0-9]+` (tag `0.1.1`, no `v`), while `carve-lsp` matches `v[0-9]+.[0-9]+.[0-9]+` and `vscode-carve` matches `v*` (tag `v0.1.0`). Push the wrong prefix and the tag lands but the release workflow **never fires** - a silent no-op (hit 2026-07-15: pushed `v0.1.1` to carve-js, no publish; retagged bare `0.1.1`).
 - **A first-ever publish needs its registry token present as a repo/org secret.** carve-lsp's first npm publish died `ENEEDAUTH` with an empty `NODE_AUTH_TOKEN` because `NPM_TOKEN` was never added to that repo (set it org-wide, then `gh run rerun`). Marketplace publishes likewise need `VSCE_PAT`/`OVSX_PAT`. Guard publish steps on `env.<TOKEN> != ''` so a tag stays green before the secret exists.
 
+### Editor marketplaces (each is different)
+
+- **VS Code Marketplace**: `vsce publish` (needs `VSCE_PAT`, a Marketplace-scoped Azure DevOps PAT) or drag-drop upload at `marketplace.visualstudio.com/manage`. The vsix `publisher` field MUST equal an existing publisher you own, or the upload is rejected. Package WITH deps unless the extension is bundled (`--no-dependencies` drops `node_modules`). The web uploader is flaky (`Value cannot be null. Parameter name: v1` on a fresh publisher - retry or use the CLI).
+- **Open VSX** (VSCodium/Cursor/Zed-for-vscode-exts): no web upload - `ovsx create-namespace <ns>` then `ovsx publish file.vsix -p <OVSX_PAT>`.
+- **Zed**: NOT a tag or marketplace upload. Open a PR to **`zed-industries/extensions`**: fork it, `git submodule add <ext-repo> extensions/<id>` pinned to the release commit, add a `[<id>]` entry to `extensions.toml` (`submodule` + `version`), then `pnpm install` (the sort script needs `@iarna/toml`) and `node src/sort-extensions.js` to normalize `extensions.toml` + `.gitmodules`. The Zed team reviews/merges to publish. Updates = bump the submodule ref + version via another PR.
+- **JetBrains** (intellij-carve): Gradle `publishPlugin` / manual upload to the JetBrains Marketplace.
+
 ### Release ordering (dependency chain)
 
 - **Consumers that bundle carve-js at build time need `@markup-carve/carve` on npm first.** `shopware-carve` (admin live preview), `eleventy-carve`, `carve-wysiwyg` etc. run `npm install` during their build/package step; if carve-js is not on npm, that step 404s.
@@ -135,6 +142,7 @@ Hard-won during the first publishes. Read before tagging anything.
 5. **carve-hexapdf** - released on GitHub, not on RubyGems.
 6. **Symbol downstream bumps (carve#258)** - the four rs-backed bindings, the docs playground's vendored wasm, and a tiptap serializer check.
 7. **vscode-carve Marketplace + Open VSX publish** - tag/GitHub release done (vsix attached); needs `VSCE_PAT` + the `markup-carve` Marketplace publisher, and `OVSX_PAT` + a claimed Open VSX namespace. Then tag re-publishes automatically.
+8. **zed-carve registry listing** - tag + GitHub release done; submission PR [zed-industries/extensions#6830](https://github.com/zed-industries/extensions/pull/6830) awaiting Zed-team review/merge.
 
 ---
 *Updated 2026-07-15: `carve-js` 0.1.1 (npm + release: `emoji`→`symbol` rename + `carve lint --from-djot` gate); `carve-lsp` 0.1.0 first-published to npm (+ tag `v0.1.0` + release, unblocks zed-carve); `vscode-carve` `v0.1.0` tag + GitHub release with the vsix attached (Marketplace/Open VSX publish pending PATs). Added release gotchas: per-repo tag-prefix glob (bare vs `v`), first-publish token presence, and publish-step token guards.*
