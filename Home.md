@@ -40,6 +40,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 | `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | `0.1.0` | ✅ | **Published 2026-07-15: npm `@markup-carve/carve-lsp` 0.1.0 + tag `v0.1.0` + GitHub release.** Depends on npm `@markup-carve/carve@^0.1.1` (switched off the git-sha dep so it installs self-contained). First publish failed `ENEEDAUTH` - `NPM_TOKEN` was missing on the repo; set org-wide, then `gh run rerun`. release.yml aligned to carve-js (NPM_TOKEN, no `--provenance`). Publishing it unblocked `zed-carve` (installs carve-lsp from npm). |
 | `carve-php-media-embed` | Packagist `markup-carve/carve-php-media-embed` | PHP | `0.1.1` | ✅ | |
 | `carve-hexapdf` | RubyGems (unpublished) | Ruby | `0.1.0` | ⬚ | Tag + GitHub release `v0.1.0`, but **not on RubyGems** (404). Carve → PDF via HexaPDF. |
+| `carve-skill` | (Claude Code skill; install from repo) | Markdown | `0.1.0` (manifest) | ⬚ | **New 2026-07-15 (issue #269).** Agent-authoring skill: `SKILL.md` + `references/` (syntax card, Markdown/Djot trap list, `carve lint` loop). Sources content from the `spec` submodule with a drift-guard test + a round-trip lint of `examples/showcase.crv` (CI green). No registry/tag yet (installed from repo). Listed in ecosystem.md + VERSIONING satellites via carve#270. |
 
 ## Editors
 
