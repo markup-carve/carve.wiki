@@ -55,7 +55,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 | `helix-carve` | (config repo) | `0.1.0` | ◑ | `languages.toml` + grammar pin. **Tag `0.1.0` + GitHub release 2026-07-15** (config repo, nothing pulls it by tag; tagged for consistency). |
 | `vim-carve` | (git plugin) | `0.1.0` | ◑ | Regex `syntax/carve.vim` + tree-sitter queries. **Tag `0.1.0` + GitHub release 2026-07-15** (installable by tag via vim-plug/lazy.nvim etc.). |
 | `emacs-carve` | MELPA(?) | `0.1.0` | ◑ | `carve-mode` font-lock. **Tag `0.1.0` + GitHub release 2026-07-15** (enables MELPA-stable). MELPA listing status unverified. |
-| `sublime-carve` | Package Control | `0.1.0` | ◑ | `Carve.sublime-syntax`. Grammar synced to canonical 2026-07-15 (deflist-term `::` + table alignment-colon scopes, sublime#6). **Tag `0.1.0` + GitHub release.** Package Control channel submission PR open at [sublimehq/package_control_channel#9482](https://github.com/sublimehq/package_control_channel/pull/9482) (awaiting maintainer review; until merged, install via Package Control "Add Repository" → the repo URL). Package Control reads git tags (`"tags": true`), no publish workflow. |
+| `sublime-carve` | Package Control | `0.1.1` | ✅ | `Carve.sublime-syntax`. **Live on Package Control**: channel PR [sublimehq/package_control_channel#9482](https://github.com/sublimehq/package_control_channel/pull/9482) **merged 2026-07-20** - normal Package Control install now works, no "Add Repository" step. Package Control reads git tags (`"tags": true`), no publish workflow. **Tag `0.1.1` + GitHub release 2026-07-19**: braced-only sup/sub (sublime#3), forced brace-emphasis family (#4), the highlight rule which had been missing entirely (#5), deflist terms + table alignment colons (#6). Syntax tests run in CI via `SublimeText/syntax-test-action`. |
 
 ## Integrations
 
@@ -146,7 +146,7 @@ Hard-won during the first publishes. Read before tagging anything.
 6. **Symbol downstream bumps (carve#258)** - the four rs-backed bindings, the docs playground's vendored wasm, and a tiptap serializer check.
 7. **vscode-carve Marketplace + Open VSX publish** - tag/GitHub release done (vsix attached); needs `VSCE_PAT` + the `markup-carve` Marketplace publisher, and `OVSX_PAT` + a claimed Open VSX namespace. Then tag re-publishes automatically.
 8. **zed-carve registry listing** - tag + GitHub release done; submission PR [zed-industries/extensions#6830](https://github.com/zed-industries/extensions/pull/6830) awaiting Zed-team review/merge.
-9. **sublime-carve Package Control listing** - tag `0.1.0` + GitHub release done; channel submission PR [sublimehq/package_control_channel#9482](https://github.com/sublimehq/package_control_channel/pull/9482) awaiting maintainer review/merge.
+9. ~~**sublime-carve Package Control listing**~~ - DONE: channel PR [sublimehq/package_control_channel#9482](https://github.com/sublimehq/package_control_channel/pull/9482) merged 2026-07-20; the package installs from Package Control normally at `0.1.1`.
 
 ---
 *Updated 2026-07-15: `carve-js` 0.1.1 (npm + release: `emoji`→`symbol` rename + `carve lint --from-djot` gate); `carve-lsp` 0.1.0 first-published to npm (+ tag `v0.1.0` + release, unblocks zed-carve); `vscode-carve` `v0.1.0` tag + GitHub release with the vsix attached (Marketplace/Open VSX publish pending PATs). Added release gotchas: per-repo tag-prefix glob (bare vs `v`), first-publish token presence, and publish-step token guards.*
