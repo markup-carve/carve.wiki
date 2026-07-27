@@ -37,7 +37,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 |---|---|---|---|---|---|
 | `carve-grammars` | npm `@markup-carve/carve-grammars` | Prism/hljs/TextMate/Tiptap | **`0.1.2`** | ✅ | **Renamed to the org scope and published 2026-07-14** (provenance, via the `v*` tag workflow). The old unscoped `carve-grammars` stops at `0.1.1`; deprecation pending - see Special cases. Consumers (carve docs, carve-wysiwyg) already import the scoped name. |
 | `carve-components` | npm `@markup-carve/carve-components` | React/Vue | `0.1.0` (manifest) | ⬚ | Manifest already scoped; never published, no tag. |
-| `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | `0.1.0` | ✅ | **Published 2026-07-15: npm `@markup-carve/carve-lsp` 0.1.0 + tag `v0.1.0` + GitHub release.** Depends on npm `@markup-carve/carve@^0.1.1` (switched off the git-sha dep so it installs self-contained). First publish failed `ENEEDAUTH` - `NPM_TOKEN` was missing on the repo; set org-wide, then `gh run rerun`. release.yml aligned to carve-js (NPM_TOKEN, no `--provenance`). Publishing it unblocked `zed-carve` (installs carve-lsp from npm). |
+| `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | `0.1.1` | ✅ | **npm `@markup-carve/carve-lsp` 0.1.1 + tag `v0.1.1` + GitHub release 2026-07-27** (release guard added: version+changelog vs the v-tag). Tracks carve-js 0.1.2 (snake_case AST node-type vocabulary), handles the inline literal, and now depends on the published npm `@markup-carve/carve@^0.1.2` (was a git-sha pin). 0.1.0 first-published 2026-07-15 (switched off the git-sha dep so it installs self-contained). First publish failed `ENEEDAUTH` - `NPM_TOKEN` was missing on the repo; set org-wide, then `gh run rerun`. release.yml aligned to carve-js (NPM_TOKEN, no `--provenance`). Publishing it unblocked `zed-carve` (installs carve-lsp from npm). |
 | `carve-php-media-embed` | Packagist `markup-carve/carve-php-media-embed` | PHP | `0.1.1` | ✅ | |
 | `carve-hexapdf` | RubyGems (unpublished) | Ruby | `0.1.0` | ⬚ | Tag + GitHub release `v0.1.0`, but **not on RubyGems** (404). Carve → PDF via HexaPDF. |
 | `carve-pdf` | (shell CLI; install from repo) | Shell | untagged | ⬚ | `crv2pdf.sh` - Carve → PDF via headless Chrome (CDP) with a pluggable PHP or JS backend; also emits standalone HTML, Markdown, text (batch + watch modes). No manifest, no tag, no registry - versioning it means tagging the repo. |
@@ -64,8 +64,8 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 |---|---|---|---|---|
 | `wp-carve` | WP.org slug `carve-markup` | `0.1.2` | ✅ | **Live on WP.org at 0.1.2** (verified via the plugins API). GitHub releases through 0.1.2, plus a `0.1.3` draft. |
 | `shopware-carve` | Packagist + GH release ZIP + Shopware Store | `0.1.0` | ✅ | Packagist + `ShopwareCarve-0.1.0.zip`. Shopware Store upload still pending (needs account secrets). |
-| `laravel-carve` | Packagist `markup-carve/laravel-carve` | `0.1.2` | ✅ | Wraps carve-php. |
-| `symfony-carve` | Packagist `markup-carve/symfony-carve` | `0.1.1` | ✅ | Wraps carve-php. |
+| `laravel-carve` | Packagist `markup-carve/laravel-carve` | `0.1.3` | ✅ | Wraps carve-php. **0.1.3 2026-07-27**: carve-php ^0.1.3, plus `plantuml`/`img_fence`/`TYPE_*` ExtensionFactory additions. |
+| `symfony-carve` | Packagist `markup-carve/symfony-carve` | `0.1.2` | ✅ | Wraps carve-php. **0.1.2 2026-07-27**: carve-php ^0.1.3 + a `diagrams` config option for FencedRender presets. |
 | `vite-plugin-carve` | npm `@markup-carve/vite-plugin-carve` | `0.1.0` (manifest) | ⬚ | No tag. |
 | `astro-carve` | npm `@markup-carve/astro-carve` | `0.1.0` (manifest) | ⬚ | No tag. |
 | `eleventy-carve` | npm `@markup-carve/eleventy-carve` | `0.1.0` (manifest) | ⬚ | Vendors carve-js. No tag. |
