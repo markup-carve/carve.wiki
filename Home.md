@@ -25,7 +25,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 | Repo | Package / Registry | Lang | Current | Pub | Notes |
 |---|---|---|---|---|---|
 | `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` (pyproject) | ⬚ | Dist name `carve-lang`, import stays `carve`. PyPI 404 - never published, no tag. |
-| `carve-rb` | RubyGems `carve-lang` | magnus | `0.1.0` | ✅ | RubyGems `carve-lang` 0.1.0; `require "carve"` unchanged. Tag `v0.1.0`. |
+| `carve-rb` | RubyGems `carve-lang` | magnus | `v0.1.0` | ✅ | RubyGems `carve-lang` 0.1.0; `require "carve"` unchanged. |
 | `carve-go` | `pkg.go.dev/.../carve-go` | Go | untagged | ⬚ | Needs a `v0.1.0` tag; the Go proxy auto-indexes. Embeds a carve-rs WASI build. |
 | `carve-wasm` | npm `@markup-carve/carve-wasm` | Rust→wasm | `0.1.0` (manifest) | ⬚ | Not on npm, no tag. Needs a `wasm-pack build` + publish workflow. |
 
