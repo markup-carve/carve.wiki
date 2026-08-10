@@ -26,7 +26,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 |---|---|---|---|---|---|
 | `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` (pyproject) | ⬚ | Dist name `carve-lang`, import stays `carve`. PyPI 404 - never published, no tag. |
 | `carve-rb` | RubyGems `carve-lang` | magnus | `v0.1.0` | ✅ | RubyGems `carve-lang` 0.1.0; `require "carve"` unchanged. |
-| `carve-go` | `pkg.go.dev/github.com/markup-carve/carve-go` | Go | **`v0.1.0`** | ✅ | **Released 2026-08-10 at `95c16d60`; the Go proxy resolves `v0.1.0` to that exact commit.** Embeds a carve-rs WASI engine rebuilt from `1d788a73` and is verified against all 892 corpus documents. |
+| `carve-go` | `pkg.go.dev/github.com/markup-carve/carve-go` | Go | **`v0.1.0`** | ◑ | **Released 2026-08-10 at `95c16d60`; the Go proxy resolves `v0.1.0` to that exact commit.** pkg.go.dev documentation indexing is still propagating (404 immediately after release). Embeds a carve-rs WASI engine rebuilt from `1d788a73` and is verified against all 892 corpus documents. |
 | `carve-wasm` | npm `@markup-carve/carve-wasm` | Rust→wasm | `0.1.0` (manifest) | ⬚ | Not on npm, no tag. Needs a `wasm-pack build` + publish workflow. |
 
 `carve-go` rebuilt its embedded engine from carve-rs `1d788a73` for `v0.1.0` on 2026-08-10 and therefore includes the current symbol work and corpus behavior. The Python, Ruby, and wasm bindings still need their carve-rs payload refreshed; see carve#258.
@@ -153,6 +153,6 @@ Hard-won during the first publishes. Read before tagging anything.
 11. ~~**sublime-carve Package Control listing**~~ - DONE: channel PR [sublimehq/package_control_channel#9482](https://github.com/sublimehq/package_control_channel/pull/9482) merged 2026-07-20; the package installs from Package Control normally at `0.1.1`.
 
 ---
-*Updated 2026-08-10: completed and registry-verified carve-go v0.1.0, carve-php-media-embed 0.1.2, and shopware-carve 0.1.1 in addition to the core/downstream release chain; the Shopware GitHub ZIP is validated and live, while its Community Store upload remains pending credentials.*
+*Updated 2026-08-10: completed carve-go v0.1.0 and registry-verified carve-php-media-embed 0.1.2 and shopware-carve 0.1.1 in addition to the core/downstream release chain; the Go proxy is live while pkg.go.dev indexing propagates, and the Shopware GitHub ZIP is validated and live while its Community Store upload remains pending credentials.*
 
 *Last full audit 2026-07-14: every row re-verified against the actual tag/release and a live registry query (npm, crates.io, PyPI, RubyGems, Packagist, WP.org). Corrections made in this pass: `carve` is released (was listed `0.0.0`/unpublished); `carve-grammars` is now `@markup-carve/carve-grammars` 0.1.2 (was "leave it unscoped"); the `carve` crate name is NOT free (was "appears free"); `wp-carve` IS live on WP.org 0.1.2 (was "unverified"); `carve-rs` release is a draft with no tag (was implied ready).*
