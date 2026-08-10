@@ -26,10 +26,10 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 |---|---|---|---|---|---|
 | `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` (pyproject) | ⬚ | Dist name `carve-lang`, import stays `carve`. PyPI 404 - never published, no tag. |
 | `carve-rb` | RubyGems `carve-lang` | magnus | `v0.1.0` | ✅ | RubyGems `carve-lang` 0.1.0; `require "carve"` unchanged. |
-| `carve-go` | `pkg.go.dev/.../carve-go` | Go | untagged | ⬚ | Needs a `v0.1.0` tag; the Go proxy auto-indexes. Embeds a carve-rs WASI build. |
+| `carve-go` | `pkg.go.dev/github.com/markup-carve/carve-go` | Go | **`v0.1.0`** | ✅ | **Released 2026-08-10 at `95c16d60`; the Go proxy resolves `v0.1.0` to that exact commit.** Embeds a carve-rs WASI engine rebuilt from `1d788a73` and is verified against all 892 corpus documents. |
 | `carve-wasm` | npm `@markup-carve/carve-wasm` | Rust→wasm | `0.1.0` (manifest) | ⬚ | Not on npm, no tag. Needs a `wasm-pack build` + publish workflow. |
 
-`carve-go` rebuilt its embedded engine from carve-rs `f0569771` on 2026-08-10 and therefore includes the symbol work. The Python, Ruby, and wasm bindings still need their carve-rs payload refreshed; see carve#258.
+`carve-go` rebuilt its embedded engine from carve-rs `1d788a73` for `v0.1.0` on 2026-08-10 and therefore includes the current symbol work and corpus behavior. The Python, Ruby, and wasm bindings still need their carve-rs payload refreshed; see carve#258.
 
 ## Libraries
 
@@ -38,7 +38,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 | `carve-grammars` | npm `@markup-carve/carve-grammars` | Prism/hljs/TextMate/Tiptap | **`0.1.3`** | ✅ | **Released 2026-08-10 at `451b929e`, marked GitHub Latest, and registry-verified: npm `gitHead` matches the tag exactly.** Includes Tiptap 2+3 support, lossless preservation across all 892 corpus documents, 729/892 mounted render equivalence, and the formerly downstream-only footnote parse priorities. The old unscoped package stops at 0.1.1 and still needs deprecation (see Special cases). |
 | `carve-components` | npm `@markup-carve/carve-components` | React/Vue | `0.1.0` (manifest) | ⬚ | Manifest already scoped; never published, no tag. |
 | `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | **`0.1.2`** | ✅ | **Released 2026-08-10 at `2bbcaf0d`; npm `0.1.2` has the same `gitHead`.** Cross-file include watching, guarded go-to-definition, bounded source/AST caching, and child-attributed symbols subsequently landed on `main` at `3442641c`; issue #45 is closed and the work is a candidate for 0.1.3. |
-| `carve-php-media-embed` | Packagist `markup-carve/carve-php-media-embed` | PHP | `0.1.1` | ✅ | |
+| `carve-php-media-embed` | Packagist `markup-carve/carve-php-media-embed` | PHP | **`0.1.2`** | ✅ | **Released 2026-08-10 at `0b813161`; Packagist resolves that exact commit.** Requires carve-php ^0.1.4 and uses the tagged ^0.6 code-sniffer toolchain. |
 | `carve-hexapdf` | RubyGems (unpublished) | Ruby | `0.1.0` | ⬚ | Tag + GitHub release `v0.1.0`, but **not on RubyGems** (404). Carve → PDF via HexaPDF. |
 | `carve-pdf` | (shell CLI; install from repo) | Shell | untagged | ⬚ | `crv2pdf.sh` - Carve → PDF via headless Chrome (CDP) with a pluggable PHP or JS backend; also emits standalone HTML, Markdown, text (batch + watch modes). No manifest, no tag, no registry - versioning it means tagging the repo. |
 | `pandoc-carve` | npm `@markup-carve/pandoc-carve` | TS | `0.1.0` (manifest) | ⬚ | **New 2026-07-18.** Bidirectional Carve ↔ Pandoc bridge: Carve AST → Pandoc JSON (api `1.23.1`) reaches every pandoc writer (LaTeX, Typst, DOCX, PDF, RST, JATS), and `pandocToCarve` imports anything pandoc reads back to Carve source via `renderCarve`. Never published, no tag. Pandoc is an external dep (3.x, not bundled); `-t json` needs no pandoc. Round-trips are CI-gated on HTML equivalence. |
@@ -63,7 +63,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 | Repo | Package / Registry | Current | Pub | Notes |
 |---|---|---|---|---|
 | `wp-carve` | WP.org slug `carve-markup` | `0.1.2` | ✅ | **0.1.3 is prepared on `main` at `9fbcdbdf`, with its draft release pinned to that commit.** It consumes exact `@markup-carve/carve-grammars@0.1.3`; the complete JS/PHP/build/integration/Plugin Check matrix is green. WP.org remains live at 0.1.2 until publishing/deployment. |
-| `shopware-carve` | Packagist + GH release ZIP + Shopware Store | `0.1.0` | ✅ | Packagist + `ShopwareCarve-0.1.0.zip`. Shopware Store upload still pending (needs account secrets). |
+| `shopware-carve` | Packagist + GH release ZIP + Shopware Store | **`0.1.1`** | ◑ | **Released 2026-08-10 at `62b559c3`; Packagist resolves that exact commit and the validated `ShopwareCarve-0.1.1.zip` is attached to the GitHub release.** Requires carve-php ^0.1.4, uses stable tagged tooling, and ships the YAML service configuration. Shopware Store upload was skipped because account secrets are not configured. |
 | `laravel-carve` | Packagist `markup-carve/laravel-carve` | **`0.1.4`** | ✅ | **Released 2026-08-10 at `39a59950`; Packagist resolves that exact commit.** Requires carve-php ^0.1.4 and replaces the floating code-sniffer dependency with tagged ^0.6.0. The demo is green against this release. |
 | `symfony-carve` | Packagist `markup-carve/symfony-carve` | **`0.1.3`** | ✅ | **Released 2026-08-10 at `42dc347d`; Packagist resolves that exact commit.** Requires carve-php ^0.1.4. The demo is green against this release. |
 | `vite-plugin-carve` | npm `@markup-carve/vite-plugin-carve` | `0.1.0` (manifest) | ⬚ | No tag. |
@@ -144,15 +144,15 @@ Hard-won during the first publishes. Read before tagging anything.
 2. **carve-grammars v0.1.3** - ✅ DONE 2026-08-10: tag/release/npm all resolve to `451b929e`; release CI and registry `gitHead` verified; issue #72 closed.
 3. **Downstream release wave** - ✅ DONE 2026-08-10: tree-sitter `0.1.2`, LSP `v0.1.2`, Symfony `0.1.3`, and Laravel `0.1.4` are published and registry/tag verified; editor consumers and both framework demos are green. wp-carve `0.1.3` is fully prepared but intentionally remains a draft pending WP.org deployment.
 4. **carve-py 0.1.0** - not on PyPI as `carve-lang`; blocks `mkdocs-carve`.
-5. **carve-go 0.1.0** - scheduled next: draft and CI are green, but refresh the draft's stale 664-document note and preferably rebuild its embedded engine from current carve-rs immediately before tagging. `carve-wasm` remains unpublished and needs its first npm publish.
+5. **carve-go v0.1.0** - ✅ DONE 2026-08-10: tag/release/Go proxy resolve to `95c16d60`; its WASI engine was rebuilt from carve-rs `1d788a73` and all 892 corpus documents pass. `carve-wasm` remains unpublished and needs its first npm publish.
 6. **Deprecate unscoped `carve-grammars`** on npm (needs OTP).
 7. **carve-hexapdf** - released on GitHub, not on RubyGems.
-8. **Symbol downstream bumps (carve#258)** - the four rs-backed bindings, the docs playground's vendored wasm, and a tiptap serializer check.
+8. **Symbol downstream bumps (carve#258)** - carve-go is complete; carve-py, carve-rb, carve-wasm, the docs playground's vendored wasm, and the Tiptap serializer check remain.
 9. **vscode-carve Marketplace + Open VSX publish** - tag/GitHub release done (vsix attached); needs `VSCE_PAT` + the `markup-carve` Marketplace publisher, and `OVSX_PAT` + a claimed Open VSX namespace. Then tag re-publishes automatically.
 10. **zed-carve registry listing** - tag + GitHub release done; submission PR [zed-industries/extensions#6830](https://github.com/zed-industries/extensions/pull/6830) awaiting Zed-team review/merge.
 11. ~~**sublime-carve Package Control listing**~~ - DONE: channel PR [sublimehq/package_control_channel#9482](https://github.com/sublimehq/package_control_channel/pull/9482) merged 2026-07-20; the package installs from Package Control normally at `0.1.1`.
 
 ---
-*Updated 2026-08-10: completed and registry-verified the grammar, tree-sitter, LSP, Symfony, and Laravel release chain; refreshed editor consumers, WordPress preparation, WYSIWYG dependencies, and both framework demos; completed LSP cross-file tooling and scheduled the verified carve-go first release.*
+*Updated 2026-08-10: completed and registry-verified carve-go v0.1.0, carve-php-media-embed 0.1.2, and shopware-carve 0.1.1 in addition to the core/downstream release chain; the Shopware GitHub ZIP is validated and live, while its Community Store upload remains pending credentials.*
 
 *Last full audit 2026-07-14: every row re-verified against the actual tag/release and a live registry query (npm, crates.io, PyPI, RubyGems, Packagist, WP.org). Corrections made in this pass: `carve` is released (was listed `0.0.0`/unpublished); `carve-grammars` is now `@markup-carve/carve-grammars` 0.1.2 (was "leave it unscoped"); the `carve` crate name is NOT free (was "appears free"); `wp-carve` IS live on WP.org 0.1.2 (was "unverified"); `carve-rs` release is a draft with no tag (was implied ready).*
