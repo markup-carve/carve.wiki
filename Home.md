@@ -4,7 +4,7 @@ Canonical version + release-status table for every taggable repo in the `markup-
 
 ## Versioning policy
 
-- **Every repo is versioned independently** with [SemVer](https://semver.org/). A bug fix on one repo ships as a patch (`x.y.Z`) on **that repo only** - no org-wide bump required. Example: `carve-php` is at `0.1.2` while `carve-js` is at `0.1.0`.
+- **Every repo is versioned independently** with [SemVer](https://semver.org/). A bug fix on one repo ships as a patch (`x.y.Z`) on **that repo only** - no org-wide bump required. The 2026-08-10 coordinated release, for example, is spec `0.1.2`, JS `0.1.3`, Rust `0.1.2`, and PHP `0.1.4`.
 - **The core four move in lockstep** for *minor/major* only: the spec (`carve`) and the three engines (`carve-js`, `carve-rs`, `carve-php`) share a normative `grammar.ebnf` + corpus snapshot. When that snapshot version changes (e.g. `0.1 -> 0.2`), all four tag the new minor together. Patches within a minor are still per-repo.
 - **Satellites** (bindings, editors, integrations) track the core feature set but version on their own cadence - they may patch or add features between core minors.
 - **Pre-1.0:** breaking changes may land in a minor (`0.x`) per SemVer's 0.x clause. 1.0 is targeted once the spec is declared stable (see carve#65).
@@ -15,10 +15,10 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 
 | Repo | Package / Registry | Lang | Current | Pub | Notes |
 |---|---|---|---|---|---|
-| `carve` | - (spec + docs; normative grammar+corpus) | EBNF/MD | **`0.1.1`** | n/a | **Released 2026-07-27: tag `0.1.1` + GitHub release** (`package.json` 0.1.1). Corpus grows to 492 pairs / 162 categories (143-162: definition-list/table/colon-fence openers, strict column-0, the dash-run ladder, unresolved footnote-ref attributes, tight-item trailing text, list-looseness); oracle dash-run allocation fixed. The tag IS the normative snapshot (grammar + `tests/corpus` + `tests/corpus-optional`). No registry, no release workflow. 0.1.0 shipped 2026-07-14. |
-| `carve-js` | npm `@markup-carve/carve` | TS | **`0.1.2`** | ✅ | npm `0.1.2` live 2026-07-27 (bare tag `0.1.2` + GitHub release). **BREAKING**: AST node-type discriminants renamed kebab→snake (`code-block`→`code_block`, `crossref`→`heading_ref`, etc. - migrate `node.type` matches). Adds the inline literal `` !`…` `` prefix; strict column-0, def-list first-class opener, tight-item trailing text, dash-run allocation, and the convergence batch. Release CI now guards version+changelog against the tag. 0.1.1 (2026-07-15) shipped the `emoji`→`symbol` rename and the `carve lint --from-djot` gate. |
-| `carve-rs` | crates.io `carve-lang` (bin stays `carve`) | Rust | `0.1.1` | ✅ | **crates.io `carve-lang` 0.1.1 + tag `0.1.1` + GitHub release 2026-07-27** (release-published workflow, guard verifies Cargo.toml+changelog vs the tag). Ships the convergence batch: strict column-0 (line-block/div/attr/caption), colon-fence flush-left, list looseness, dash-run allocation (no leftover hyphen), tight-item trailing text, def-list rules. 0.1.0 was the 2026-07-14 first publish (crate name `carve` is TAKEN, hence `carve-lang`; `[[bin]] name = "carve"` keeps the CLI name). |
-| `carve-php` | Packagist `markup-carve/carve-php` | PHP | `0.1.3` | ✅ | Tag-driven (Packagist webhook; no version field). **Released 0.1.3 2026-07-27** with the convergence batch: strict column-0 (ref/footnote defs, below-column div, literal render), unresolved footnote-ref stays literal, tight-item trailing text, list looseness, inline literal. Ahead of js/rs by patch count - allowed, patches are per-repo. |
+| `carve` | - (spec + docs; normative grammar+corpus) | EBNF/MD | **`0.1.2`** | n/a | **Released 2026-08-10 at `8cf2c1a` and marked Latest.** This is the normative snapshot for the current AST interchange format, canonical writers, source-layout sidecar, exact span rules, security conformance, heading-index behavior, ragged tables, definition ownership, and the 892-document corpus. No registry: the GitHub tag is the artifact. |
+| `carve-js` | npm `@markup-carve/carve` | TS | **`0.1.3`** | ✅ | **Released 2026-08-10 at `cfe34fa5`; npm `0.1.3` is live and its `gitHead` matches.** Includes the current 892-document corpus pin, exact AST extents/source layouts, strict AST ingest, formatter convergence, security hardening, and current heading/index behavior. The bare tag drives the guarded npm workflow. |
+| `carve-rs` | crates.io `carve-lang` (bin stays `carve`) | Rust | **`0.1.2`** | ✅ | **Released 2026-08-10 at `ac693f8e`; crates.io `carve-lang 0.1.2` is live.** Includes the current corpus pin, exact AST spans/source layouts, strict ingest and expansion limits, formatter convergence, security fixes, and the Rust 1.75 compatibility floor. The CLI remains `carve`. |
+| `carve-php` | Packagist `markup-carve/carve-php` | PHP | **`0.1.4`** | ✅ | **Released 2026-08-10 at `b6e06daa`; Packagist `0.1.4` resolves to that commit.** Includes the current corpus pin, exact AST spans/source layouts, strict ingest and expansion limits, parser/writer convergence, security fixes, and corrected heading image handling. Version remains tag-derived. |
 
 ## Bindings (track core feature set, own cadence)
 
@@ -112,6 +112,7 @@ Hard-won during the first publishes. Read before tagging anything.
 ### GitHub releases
 
 - **A `--draft` release stays invisible until someone publishes it - even when the tag and the registry publish already happened.** `carve-js` 0.1.0 was tagged, npm-published, and *still* showed no release for hours because the draft was never flipped; `carve-rs` 0.1.0 sat the same way (draft + no tag) after its manual `cargo publish` until the draft was flipped. Check `gh release list` for `Draft` after any release round.
+- **Publishing an old draft may not promote it to GitHub `Latest`.** On 2026-08-10, JS `0.1.3` and Rust `0.1.2` published and reached their registries while GitHub still labelled the preceding releases Latest. Verify `gh api repos/markup-carve/REPO/releases/latest --jq .tag_name`; if needed, PATCH the new release with `make_latest: "true"`.
 - **Keep release notes in the repo, not only on the release object.** e.g. `.github/release-notes/<version>.md` fed to `softprops/action-gh-release` via `body_path`. A deleted or rebuilt release then loses nothing. (Pattern documented in `shopware-carve/RELEASING.md`.)
 - **The tag drives the deploy, so the notes must exist before/at tag time.**
 - **Never `gh release delete` mid-flow.** Fix and re-run (`gh run rerun <id>`). A re-run replays the workflow **as of the tagged commit** - if the fix landed after the tag, move the tag (`git push origin :refs/tags/X.Y.Z`, re-tag on updated `main`, push).
@@ -139,7 +140,7 @@ Hard-won during the first publishes. Read before tagging anything.
 
 ## Open release work
 
-1. **carve-rs 0.1.0** - ✅ DONE (crates.io `carve-lang` 0.1.0 + tag + GitHub release). Follow-up: confirm crates.io Trusted Publishing is configured so `0.1.1` publishes tag-only without the token/dup-run dance.
+1. **Core coordinated release** - ✅ DONE 2026-08-10: spec `0.1.2`, JS `0.1.3`, Rust `0.1.2`, PHP `0.1.4`; tags equal their release-time `main`, all are GitHub Latest, and all three registries are live.
 2. **carve-py 0.1.0** - not on PyPI as `carve-lang`; blocks `mkdocs-carve`.
 3. **carve-go / carve-wasm** - untagged; carve-wasm has no publish workflow.
 4. **Deprecate unscoped `carve-grammars`** on npm (needs OTP).
@@ -150,6 +151,6 @@ Hard-won during the first publishes. Read before tagging anything.
 9. ~~**sublime-carve Package Control listing**~~ - DONE: channel PR [sublimehq/package_control_channel#9482](https://github.com/sublimehq/package_control_channel/pull/9482) merged 2026-07-20; the package installs from Package Control normally at `0.1.1`.
 
 ---
-*Updated 2026-07-15: `carve-js` 0.1.1 (npm + release: `emoji`→`symbol` rename + `carve lint --from-djot` gate); `carve-lsp` 0.1.0 first-published to npm (+ tag `v0.1.0` + release, unblocks zed-carve); `vscode-carve` `v0.1.0` tag + GitHub release with the vsix attached (Marketplace/Open VSX publish pending PATs). Added release gotchas: per-repo tag-prefix glob (bare vs `v`), first-publish token presence, and publish-step token guards.*
+*Updated 2026-08-10: released and registry-verified the current spec plus JS/Rust/PHP engines; recorded exact release commits and the GitHub `make_latest` verification required after publishing an older draft.*
 
 *Last full audit 2026-07-14: every row re-verified against the actual tag/release and a live registry query (npm, crates.io, PyPI, RubyGems, Packagist, WP.org). Corrections made in this pass: `carve` is released (was listed `0.0.0`/unpublished); `carve-grammars` is now `@markup-carve/carve-grammars` 0.1.2 (was "leave it unscoped"); the `carve` crate name is NOT free (was "appears free"); `wp-carve` IS live on WP.org 0.1.2 (was "unverified"); `carve-rs` release is a draft with no tag (was implied ready).*
