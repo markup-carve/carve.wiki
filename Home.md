@@ -37,7 +37,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 |---|---|---|---|---|---|
 | `carve-grammars` | npm `@markup-carve/carve-grammars` | Prism/hljs/TextMate/Tiptap | **`0.1.3`** | ✅ | **Released 2026-08-10 at `451b929e`, marked GitHub Latest, and registry-verified: npm `gitHead` matches the tag exactly.** Includes Tiptap 2+3 support, lossless preservation across all 892 corpus documents, 729/892 mounted render equivalence, and the formerly downstream-only footnote parse priorities. The old unscoped package stops at 0.1.1 and still needs deprecation (see Special cases). |
 | `carve-components` | npm `@markup-carve/carve-components` | React/Vue | `0.1.0` (manifest) | ⬚ | Manifest already scoped; never published, no tag. |
-| `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | `0.1.1` | ✅ | **0.1.2 is prepared on `main` at `45b657c7`, with a draft `v0.1.2` release pinned to that commit.** It adds bounded, workspace-contained local includes and pins the engine exactly. Published npm/tag/GitHub release remains 0.1.1 until the draft is published through the `v*` tag workflow. |
+| `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | **`0.1.2`** | ✅ | **Released 2026-08-10 at `2bbcaf0d`; npm `0.1.2` has the same `gitHead`.** It adds bounded, workspace-contained local includes and pins the engine exactly. Cross-file dependency invalidation, include-target definition, caching, and included symbols remain tracked in issue #45. |
 | `carve-php-media-embed` | Packagist `markup-carve/carve-php-media-embed` | PHP | `0.1.1` | ✅ | |
 | `carve-hexapdf` | RubyGems (unpublished) | Ruby | `0.1.0` | ⬚ | Tag + GitHub release `v0.1.0`, but **not on RubyGems** (404). Carve → PDF via HexaPDF. |
 | `carve-pdf` | (shell CLI; install from repo) | Shell | untagged | ⬚ | `crv2pdf.sh` - Carve → PDF via headless Chrome (CDP) with a pluggable PHP or JS backend; also emits standalone HTML, Markdown, text (batch + watch modes). No manifest, no tag, no registry - versioning it means tagging the repo. |
@@ -50,7 +50,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 |---|---|---|---|---|
 | `intellij-carve` | JetBrains | `0.1.3` | ✅ | Per-repo-patch precedent (0.1.0 → 0.1.1 → 0.1.2 → 0.1.3). **0.1.3 tag = the rebuilt LSP bundle carrying the `carve lint --from-djot` gate** (carve-lsp 156681d / carve-js e28acbf). Grammar (adapted TextMate) already has deflist-term + alignment. |
 | `vscode-carve` | VS Code Marketplace + Open VSX | `0.1.0` | ◑ | **Tag `v0.1.0` + GitHub release 2026-07-15 with the `.vsix` attached** (installable now). Publisher id `markup-carve`. Marketplace + Open VSX publish still PENDING credentials: needs `VSCE_PAT` (Marketplace-scoped Azure DevOps PAT) and `OVSX_PAT` + a claimed `markup-carve` Open VSX namespace. release.yml packages WITH deps (extension is not bundled - preview imports carve, LSP loads from node_modules; `--no-dependencies` shipped a broken vsix) and guards each publish step on its token so tagging is safe without the PATs. Web drag-drop upload hit `Value cannot be null. Parameter name: v1` (flaky uploader / fresh-publisher provisioning - retry, or use `vsce publish` CLI). |
-| `tree-sitter-carve` | npm `tree-sitter-carve` (unscoped by convention) | `0.1.1` | ◑ | **0.1.2 is prepared on `main` at `7ec971f3`, with a new draft release pinned to that commit.** npm and Cargo metadata are synchronized at 0.1.2 and the 260-case corpus is green. Published tag/GitHub release remains 0.1.1; the package has not yet been published to npm. |
+| `tree-sitter-carve` | GitHub source/tag artifact | `0.1.2` | n/a | **Released 2026-08-10 at `d93cbf2d`; the 260-case corpus and Rust bindings are green.** Zed, Helix, and Vim consumers now pin this exact grammar revision. No npm package is published. |
 | `zed-carve` | Zed extensions | `0.1.0` | ◑ | **Tag `v0.1.0` + GitHub release 2026-07-15.** Registry submission PR open at [zed-industries/extensions#6830](https://github.com/zed-industries/extensions/pull/6830) (submodule `extensions/carve` pinned to the v0.1.0 commit + `extensions.toml` entry; awaiting Zed-team review/merge to go live). id `carve` (free). Deps current: `zed_extension_api 0.7.0`, grammar rev = tree-sitter-carve HEAD. Installs `@markup-carve/carve-lsp` from npm at runtime. Zed publishing = PR to zed-industries/extensions (fork + git submodule + sorted `extensions.toml` via `node src/sort-extensions.js` after `pnpm install`), NOT a tag/marketplace upload. |
 | `helix-carve` | (config repo) | `0.1.0` | ◑ | `languages.toml` + grammar pin. **Tag `0.1.0` + GitHub release 2026-07-15** (config repo, nothing pulls it by tag; tagged for consistency). |
 | `vim-carve` | (git plugin) | `0.1.0` | ◑ | Regex `syntax/carve.vim` + tree-sitter queries. **Tag `0.1.0` + GitHub release 2026-07-15** (installable by tag via vim-plug/lazy.nvim etc.). |
@@ -62,14 +62,14 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 
 | Repo | Package / Registry | Current | Pub | Notes |
 |---|---|---|---|---|
-| `wp-carve` | WP.org slug `carve-markup` | `0.1.2` | ✅ | **0.1.3 is prepared on `main` at `5bbfe234`, with its refreshed draft release pinned to that commit.** The complete JS/PHP/build/integration/Plugin Check matrix is green. WP.org remains live at 0.1.2 until publishing/deployment. |
+| `wp-carve` | WP.org slug `carve-markup` | `0.1.2` | ✅ | **0.1.3 is prepared on `main` at `9fbcdbdf`, with its draft release pinned to that commit.** It consumes exact `@markup-carve/carve-grammars@0.1.3`; the complete JS/PHP/build/integration/Plugin Check matrix is green. WP.org remains live at 0.1.2 until publishing/deployment. |
 | `shopware-carve` | Packagist + GH release ZIP + Shopware Store | `0.1.0` | ✅ | Packagist + `ShopwareCarve-0.1.0.zip`. Shopware Store upload still pending (needs account secrets). |
-| `laravel-carve` | Packagist `markup-carve/laravel-carve` | `0.1.3` | ✅ | Wraps carve-php. **0.1.3 2026-07-27**: carve-php ^0.1.3, plus `plantuml`/`img_fence`/`TYPE_*` ExtensionFactory additions. |
-| `symfony-carve` | Packagist `markup-carve/symfony-carve` | `0.1.2` | ✅ | Wraps carve-php. **0.1.2 2026-07-27**: carve-php ^0.1.3 + a `diagrams` config option for FencedRender presets. |
+| `laravel-carve` | Packagist `markup-carve/laravel-carve` | **`0.1.4`** | ✅ | **Released 2026-08-10 at `39a59950`; Packagist resolves that exact commit.** Requires carve-php ^0.1.4 and replaces the floating code-sniffer dependency with tagged ^0.6.0. The demo is green against this release. |
+| `symfony-carve` | Packagist `markup-carve/symfony-carve` | **`0.1.3`** | ✅ | **Released 2026-08-10 at `42dc347d`; Packagist resolves that exact commit.** Requires carve-php ^0.1.4. The demo is green against this release. |
 | `vite-plugin-carve` | npm `@markup-carve/vite-plugin-carve` | `0.1.0` (manifest) | ⬚ | No tag. |
 | `astro-carve` | npm `@markup-carve/astro-carve` | `0.1.0` (manifest) | ⬚ | No tag. |
 | `eleventy-carve` | npm `@markup-carve/eleventy-carve` | `0.1.0` (manifest) | ⬚ | Vendors carve-js. No tag. |
-| `carve-wysiwyg` | npm `@markup-carve/carve-wysiwyg` (private) | `0.1.0` | ⬚ | Tiptap editor; vendors carve-grammars + carve-js. No tag. |
+| `carve-wysiwyg` | npm `@markup-carve/carve-wysiwyg` (private) | `0.1.0` | ⬚ | Tiptap editor. The obsolete vendored grammar is removed; it now consumes exact published `@markup-carve/carve-grammars@0.1.3`. No tag. |
 | `hugo-carve` | `pkg.go.dev` | untagged | ⬚ | Wraps carve-go (preprocessor - Hugo has no markup-plugin API). |
 | `mkdocs-carve` | PyPI | (pyproject) | ⬚ | Wraps carve-py (floating `git+main`). Blocked on carve-py hitting PyPI. |
 | `jekyll-carve` | RubyGems | untagged | ⬚ | Gem 404. Rides the `carve-lang` gem. |
@@ -142,7 +142,7 @@ Hard-won during the first publishes. Read before tagging anything.
 
 1. **Core coordinated release** - ✅ DONE 2026-08-10: spec `0.1.2`, JS `0.1.3`, Rust `0.1.2`, PHP `0.1.4`; tags equal their release-time `main`, all are GitHub Latest, and all three registries are live.
 2. **carve-grammars v0.1.3** - ✅ DONE 2026-08-10: tag/release/npm all resolve to `451b929e`; release CI and registry `gitHead` verified; issue #72 closed.
-3. **Prepared downstream releases** - tree-sitter `0.1.2` and LSP `v0.1.2` remain green drafts. wp-carve `0.1.3` must refresh its pre-release grammar pin to published `@markup-carve/carve-grammars@0.1.3` before publishing; carve-wysiwyg can now remove its obsolete vendored grammar.
+3. **Downstream release wave** - ✅ DONE 2026-08-10: tree-sitter `0.1.2`, LSP `v0.1.2`, Symfony `0.1.3`, and Laravel `0.1.4` are published and registry/tag verified; editor consumers and both framework demos are green. wp-carve `0.1.3` is fully prepared but intentionally remains a draft pending WP.org deployment.
 4. **carve-py 0.1.0** - not on PyPI as `carve-lang`; blocks `mkdocs-carve`.
 5. **carve-go / carve-wasm** - untagged; carve-wasm has no publish workflow.
 6. **Deprecate unscoped `carve-grammars`** on npm (needs OTP).
@@ -153,6 +153,6 @@ Hard-won during the first publishes. Read before tagging anything.
 11. ~~**sublime-carve Package Control listing**~~ - DONE: channel PR [sublimehq/package_control_channel#9482](https://github.com/sublimehq/package_control_channel/pull/9482) merged 2026-07-20; the package installs from Package Control normally at `0.1.1`.
 
 ---
-*Updated 2026-08-10: registry-verified carve-grammars 0.1.3, closed its publication issue, and recorded the downstream dependency refresh required before wp-carve 0.1.3.*
+*Updated 2026-08-10: completed and registry-verified the grammar, tree-sitter, LSP, Symfony, and Laravel release chain; refreshed editor consumers, WordPress preparation, WYSIWYG dependencies, and both framework demos; recorded the remaining LSP cross-file work.*
 
 *Last full audit 2026-07-14: every row re-verified against the actual tag/release and a live registry query (npm, crates.io, PyPI, RubyGems, Packagist, WP.org). Corrections made in this pass: `carve` is released (was listed `0.0.0`/unpublished); `carve-grammars` is now `@markup-carve/carve-grammars` 0.1.2 (was "leave it unscoped"); the `carve` crate name is NOT free (was "appears free"); `wp-carve` IS live on WP.org 0.1.2 (was "unverified"); `carve-rs` release is a draft with no tag (was implied ready).*
