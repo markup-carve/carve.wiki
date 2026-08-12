@@ -24,7 +24,7 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 
 | Repo | Package / Registry | Lang | Current | Pub | Notes |
 |---|---|---|---|---|---|
-| `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` (pyproject) | ⬚ | Dist name `carve-lang`, import stays `carve`. PyPI 404 - never published, no tag. |
+| `carve-py` | PyPI `carve-lang` | PyO3 | `0.1.0` (pyproject) | ⬚ | Dist name `carve-lang`, import stays `carve`. PyPI 404 - never published, no tag. **2026-08-12: engine pin bumped to carve-rs `4ddc24a0` (40 commits), clearing the last 5 corpus divergences that had `main` red; the publish job now accepts a `PYPI_API_TOKEN` as well as Trusted Publishing, and `RELEASING.md` + `CHANGELOG.md` exist.** Tag glob is `v*`. Still needs the `pypi` environment and a credential before `v0.1.0`. Known gap: the binding hand-writes its extension list, so ten carve-rs extensions (glossary, index, TOC, heading numbers, code group, heading reference, img fence, color swatch, heading level shift, svg sanitize) are unreachable from Python. |
 | `carve-rb` | RubyGems `carve-lang` | magnus | `v0.1.0` | ✅ | RubyGems `carve-lang` 0.1.0; `require "carve"` unchanged. |
 | `carve-go` | `pkg.go.dev/github.com/markup-carve/carve-go` | Go | **`v0.1.0`** | ◑ | **Released 2026-08-10 at `95c16d60`; the Go proxy resolves `v0.1.0` to that exact commit.** pkg.go.dev documentation indexing is still propagating (404 immediately after release). Embeds a carve-rs WASI engine rebuilt from `1d788a73` and is verified against all 892 corpus documents. |
 | `carve-wasm` | npm `@markup-carve/carve-wasm` | Rust→wasm | `0.1.0` (manifest) | ⬚ | Not on npm, no tag. Needs a `wasm-pack build` + publish workflow. |
@@ -146,11 +146,12 @@ Hard-won during the first publishes. Read before tagging anything.
 1. **Core coordinated release** - ✅ DONE 2026-08-10: spec `0.1.2`, JS `0.1.3`, Rust `0.1.2`, PHP `0.1.4`; tags equal their release-time `main`, all are GitHub Latest, and all three registries are live.
 2. **carve-grammars v0.1.3** - ✅ DONE 2026-08-10: tag/release/npm all resolve to `451b929e`; release CI and registry `gitHead` verified; issue #72 closed.
 3. **Downstream release wave** - ✅ DONE 2026-08-10: tree-sitter `0.1.2`, LSP `v0.1.2`, Symfony `0.1.3`, and Laravel `0.1.4` are published and registry/tag verified; editor consumers and both framework demos are green. wp-carve `0.1.3` is fully prepared but intentionally remains a draft pending WP.org deployment.
-4. **carve-py 0.1.0** - not on PyPI as `carve-lang`; blocks `mkdocs-carve`.
+4. **carve-py 0.1.0** - not on PyPI as `carve-lang`; blocks `mkdocs-carve`. The repo side is ready as of 2026-08-12 (engine current, token-or-OIDC publish, RELEASING/CHANGELOG); what remains is the `pypi` environment, a credential, and the `v0.1.0` tag.
 5. **carve-go v0.1.0** - ✅ DONE 2026-08-10: tag/release/Go proxy resolve to `95c16d60`; its WASI engine was rebuilt from carve-rs `1d788a73` and all 892 corpus documents pass. `carve-wasm` remains unpublished and needs its first npm publish.
 6. **Deprecate unscoped `carve-grammars`** on npm (needs OTP).
 7. **carve-hexapdf** - released on GitHub, not on RubyGems.
-8. **Symbol downstream bumps (carve#258)** - carve-go is complete; carve-py, carve-rb, carve-wasm, the docs playground's vendored wasm, and the Tiptap serializer check remain.
+8. **Symbol downstream bumps (carve#258)** - carve-go and carve-py are complete (carve-py bumped to `4ddc24a0` on 2026-08-12); carve-rb, carve-wasm, the docs playground's vendored wasm, and the Tiptap serializer check remain.
+14. **Binding extension lists drift silently** - carve-rs has no name-to-extension registry (`mod.rs` re-exports types only), so every binding re-types the list by hand. carve-py's is ten extensions behind, and nothing fails when the engine gains one. The fix with one home is a registry in carve-rs plus a per-binding test comparing against it; carve-wasm and carve-rb should be checked for the same gap.
 9. **vscode-carve Marketplace + Open VSX publish** - v0.1.1 tag/release and release workflow are green, but neither registry exposes the extension yet; verify `VSCE_PAT`, `OVSX_PAT`, and both publisher namespaces.
 10. **zed-carve 0.1.1 registry update** - initial listing PR #6830 is merged and 0.1.0 is live; [zed-industries/extensions#7177](https://github.com/zed-industries/extensions/pull/7177) is open for 0.1.1.
 11. **Editor registry propagation** - JetBrains still exposes IntelliJ 0.1.3, Package Control exposes Carve 0.1.2 and LSP-carve 0.1.0, and MELPA has no carve-mode entry. GitHub releases are IntelliJ 0.1.4, Sublime 0.1.3/LSP 0.1.1, and Emacs 0.1.1 respectively.
