@@ -17,14 +17,14 @@ Read 55 repositories, 59 edges, from each repository's default branch.
 | 🔴 not a release | A commit that was never tagged. The build ships something no release names. |
 | ⬚ local | A path dependency. Pins nothing, and is fine inside one checkout. |
 
-🔴 not a release 25 · 🟠 unpinned 2 · 🟡 older release 1 · 🟦 range 26 · ✅ released 5
+🔴 not a release 25 · 🟠 unpinned 2 · 🟡 older release 1 · 🟦 range 25 · ✅ released 6
 
 ## Graph
 
 Each node is painted by the worst pin pointing out of it.
 
 ```mermaid
-graph LR
+flowchart LR
   subgraph Spec["Spec"]
     carve["carve"]
   end
@@ -43,65 +43,97 @@ graph LR
     carve_lsp["carve-lsp"]
     carve_components["carve-components"]
   end
-  carve["carve"] -->|"71add23f"| carve_js["carve-js"]
-  carve["carve"] -->|"086d9603"| carve_grammars["carve-grammars"]
-  carve["carve"] -->|"0b355241"| vite_plugin_carve["vite-plugin-carve"]
-  carve_js["carve-js"] -->|"88fdd2c9"| carve["carve"]
-  carve_php["carve-php"] -->|"3fdfd6e8"| carve["carve"]
-  carve_rs["carve-rs"] -->|"3fdfd6e8"| carve["carve"]
-  zed_carve["zed-carve"] -->|"https://github.…"| tree_sitter_carve["tree-sitter-carve"]
-  tree_sitter_carve["tree-sitter-carve"] -->|"e88d6e3d"| carve["carve"]
-  tree_sitter_carve["tree-sitter-carve"] -->|"2dc3232e"| carve_js["carve-js"]
-  vite_plugin_carve["vite-plugin-carve"] -->|"^0.1.4"| carve_js["carve-js"]
-  carve_wasm["carve-wasm"] -->|"85514c6b"| carve_rs["carve-rs"]
-  carve_lsp["carve-lsp"] -->|"cfb8d7bf"| carve["carve"]
-  carve_lsp["carve-lsp"] -->|"0.1.4"| carve_js["carve-js"]
-  vscode_carve["vscode-carve"] -->|"ca9da8ab"| carve["carve"]
-  vscode_carve["vscode-carve"] -->|"61f824d5"| carve_js["carve-js"]
-  vscode_carve["vscode-carve"] -->|"aaeb7239"| carve_lsp["carve-lsp"]
-  carve_grammars["carve-grammars"] -->|"ca9da8ab"| carve["carve"]
-  carve_grammars["carve-grammars"] -->|"^0.1.4"| carve_js["carve-js"]
-  wp_carve["wp-carve"] -->|"^0.1.5"| carve_php["carve-php"]
-  wp_carve["wp-carve"] -->|"^0.1.1"| carve_php_media_embed["carve-php-media-embed"]
-  wp_carve["wp-carve"] -->|"2dc3232e"| carve_js["carve-js"]
-  wp_carve["wp-carve"] -->|"7ef51b6a"| carve_grammars["carve-grammars"]
-  intellij_carve["intellij-carve"] -->|"b78950f2"| carve["carve"]
-  symfony_carve["symfony-carve"] -->|"^0.1.5"| carve_php["carve-php"]
-  symfony_carve_demo["symfony-carve-demo"] -->|"^0.1.4"| symfony_carve["symfony-carve"]
-  carve_wysiwyg["carve-wysiwyg"] -->|"2dc3232e"| carve_js["carve-js"]
-  carve_wysiwyg["carve-wysiwyg"] -->|"7ef51b6a"| carve_grammars["carve-grammars"]
-  carve_components["carve-components"] -->|"^0.1.4"| carve_js["carve-js"]
-  carve_py["carve-py"] -->|"0.1.3"| carve_rs["carve-rs"]
-  mkdocs_carve["mkdocs-carve"] -->|">=0.1.1,<0.2.0"| carve_py["carve-py"]
-  eleventy_carve["eleventy-carve"] -->|"^0.1.4"| carve_js["carve-js"]
-  astro_carve["astro-carve"] -->|"^0.1.4"| carve_js["carve-js"]
-  carve_rb["carve-rb"] -->|"bd19414d"| carve_rs["carve-rs"]
-  jekyll_carve["jekyll-carve"] -->|">= 0.1.1"| carve_rb["carve-rb"]
-  shopware_carve["shopware-carve"] -->|"^0.1.5"| carve_php["carve-php"]
-  carve_bench["carve-bench"] -->|"0.1.4"| carve_js["carve-js"]
-  carve_bench["carve-bench"] -->|"0.1.5"| carve_php["carve-php"]
-  carve_bench["carve-bench"] -->|"{ package = "ca…"| carve_rs["carve-rs"]
-  carve_php_media_embed["carve-php-media-embed"] -->|"^0.1.5"| carve_php["carve-php"]
-  carve_hexapdf["carve-hexapdf"] -->|">= 0.1.1"| carve_rb["carve-rb"]
-  laravel_carve["laravel-carve"] -->|"^0.1.5"| carve_php["carve-php"]
-  laravel_carve["laravel-carve"] -->|"github:markup-c…"| carve_grammars["carve-grammars"]
-  laravel_carve_demo["laravel-carve-demo"] -->|"^0.1.5"| laravel_carve["laravel-carve"]
-  carve_skill["carve-skill"] -->|"6e0b1c68"| carve["carve"]
-  carve_skill["carve-skill"] -->|"^0.1.3"| carve_js["carve-js"]
-  pandoc_carve["pandoc-carve"] -->|"5cadf758"| carve["carve"]
-  pandoc_carve["pandoc-carve"] -->|"456e0c83"| carve_js["carve-js"]
-  sublime_carve_lsp["sublime-carve-lsp"] -->|"0.1.2"| carve_lsp["carve-lsp"]
-  carve_php_chat["carve-php-chat"] -->|"^0.1.2"| carve_php["carve-php"]
-  carve_press["carve-press"] -->|"^0.1.4"| carve_js["carve-js"]
-  carve_press["carve-press"] -->|"^0.1.4"| carve_grammars["carve-grammars"]
-  pdf_to_carve["pdf-to-carve"] -->|"0.1.1"| carve_py["carve-py"]
-  zensical_carve["zensical-carve"] -->|">=0.1.1,<0.2.0"| carve_py["carve-py"]
-  webpack_loader_carve["webpack-loader-carve"] -->|"^0.1.4"| carve_js["carve-js"]
-  docusaurus_carve["docusaurus-carve"] -->|"^0.1.4"| carve_js["carve-js"]
-  obsidian_carve["obsidian-carve"] -->|"3ba8ba32"| carve_js["carve-js"]
-  carve_css["carve-css"] -->|"^0.1.4"| carve_js["carve-js"]
-  highlightjs_carve["highlightjs-carve"] -->|"^0.1.4"| carve_grammars["carve-grammars"]
-  pygments_carve["pygments-carve"] -->|"67ff6f2a"| carve["carve"]
+  astro_carve["astro-carve"]
+  carve_bench["carve-bench"]
+  carve_css["carve-css"]
+  carve_hexapdf["carve-hexapdf"]
+  carve_php_chat["carve-php-chat"]
+  carve_php_media_embed["carve-php-media-embed"]
+  carve_press["carve-press"]
+  carve_skill["carve-skill"]
+  carve_wysiwyg["carve-wysiwyg"]
+  docusaurus_carve["docusaurus-carve"]
+  eleventy_carve["eleventy-carve"]
+  highlightjs_carve["highlightjs-carve"]
+  intellij_carve["intellij-carve"]
+  jekyll_carve["jekyll-carve"]
+  laravel_carve["laravel-carve"]
+  laravel_carve_demo["laravel-carve-demo"]
+  mkdocs_carve["mkdocs-carve"]
+  obsidian_carve["obsidian-carve"]
+  pandoc_carve["pandoc-carve"]
+  pdf_to_carve["pdf-to-carve"]
+  pygments_carve["pygments-carve"]
+  shopware_carve["shopware-carve"]
+  sublime_carve_lsp["sublime-carve-lsp"]
+  symfony_carve["symfony-carve"]
+  symfony_carve_demo["symfony-carve-demo"]
+  tree_sitter_carve["tree-sitter-carve"]
+  vite_plugin_carve["vite-plugin-carve"]
+  vscode_carve["vscode-carve"]
+  webpack_loader_carve["webpack-loader-carve"]
+  wp_carve["wp-carve"]
+  zed_carve["zed-carve"]
+  zensical_carve["zensical-carve"]
+  carve -->|"71add23f"| carve_js
+  carve -->|"086d9603"| carve_grammars
+  carve -->|"0b355241"| vite_plugin_carve
+  carve_js -->|"88fdd2c9"| carve
+  carve_php -->|"3fdfd6e8"| carve
+  carve_rs -->|"3fdfd6e8"| carve
+  zed_carve -->|"https://github.…"| tree_sitter_carve
+  tree_sitter_carve -->|"e88d6e3d"| carve
+  tree_sitter_carve -->|"2dc3232e"| carve_js
+  vite_plugin_carve -->|"^0.1.4"| carve_js
+  carve_wasm -->|"85514c6b"| carve_rs
+  carve_lsp -->|"cfb8d7bf"| carve
+  carve_lsp -->|"0.1.4"| carve_js
+  vscode_carve -->|"ca9da8ab"| carve
+  vscode_carve -->|"61f824d5"| carve_js
+  vscode_carve -->|"aaeb7239"| carve_lsp
+  carve_grammars -->|"ca9da8ab"| carve
+  carve_grammars -->|"^0.1.4"| carve_js
+  wp_carve -->|"^0.1.5"| carve_php
+  wp_carve -->|"^0.1.1"| carve_php_media_embed
+  wp_carve -->|"2dc3232e"| carve_js
+  wp_carve -->|"7ef51b6a"| carve_grammars
+  intellij_carve -->|"b78950f2"| carve
+  symfony_carve -->|"^0.1.5"| carve_php
+  symfony_carve_demo -->|"^0.1.4"| symfony_carve
+  carve_wysiwyg -->|"2dc3232e"| carve_js
+  carve_wysiwyg -->|"7ef51b6a"| carve_grammars
+  carve_components -->|"^0.1.4"| carve_js
+  carve_py -->|"0.1.3"| carve_rs
+  mkdocs_carve -->|"=0.1.1,0.2.0"| carve_py
+  eleventy_carve -->|"^0.1.4"| carve_js
+  astro_carve -->|"^0.1.4"| carve_js
+  carve_rb -->|"bd19414d"| carve_rs
+  jekyll_carve -->|"= 0.1.1"| carve_rb
+  shopware_carve -->|"^0.1.5"| carve_php
+  carve_bench -->|"0.1.4"| carve_js
+  carve_bench -->|"0.1.5"| carve_php
+  carve_bench -->|"0.1.3"| carve_rs
+  carve_php_media_embed -->|"^0.1.5"| carve_php
+  carve_hexapdf -->|"= 0.1.1"| carve_rb
+  laravel_carve -->|"^0.1.5"| carve_php
+  laravel_carve -->|"github:markup-c…"| carve_grammars
+  laravel_carve_demo -->|"^0.1.5"| laravel_carve
+  carve_skill -->|"6e0b1c68"| carve
+  carve_skill -->|"^0.1.3"| carve_js
+  pandoc_carve -->|"5cadf758"| carve
+  pandoc_carve -->|"456e0c83"| carve_js
+  sublime_carve_lsp -->|"0.1.2"| carve_lsp
+  carve_php_chat -->|"^0.1.2"| carve_php
+  carve_press -->|"^0.1.4"| carve_js
+  carve_press -->|"^0.1.4"| carve_grammars
+  pdf_to_carve -->|"0.1.1"| carve_py
+  zensical_carve -->|"=0.1.1,0.2.0"| carve_py
+  webpack_loader_carve -->|"^0.1.4"| carve_js
+  docusaurus_carve -->|"^0.1.4"| carve_js
+  obsidian_carve -->|"3ba8ba32"| carve_js
+  carve_css -->|"^0.1.4"| carve_js
+  highlightjs_carve -->|"^0.1.4"| carve_grammars
+  pygments_carve -->|"67ff6f2a"| carve
   classDef ok fill:#d7f5dd,stroke:#2a7d4f,color:#0b3d22
   classDef old fill:#fdf3c8,stroke:#a07c17,color:#4a3a06
   classDef range fill:#e6eefc,stroke:#3b6ea5,color:#12304f
@@ -131,7 +163,7 @@ graph LR
   class carve_rb bad
   class jekyll_carve range
   class shopware_carve range
-  class carve_bench range
+  class carve_bench ok
   class carve_php_media_embed range
   class carve_hexapdf range
   class laravel_carve loose
@@ -162,10 +194,10 @@ graph LR
 | `carve-js` | `carve` | `https://github.com/markup-carve/carve.git` | `88fdd2c9` | 🔴 not a release | 146 past 0.1.3, 10 behind main |
 | `carve-lsp` | `carve` | `https://github.com/markup-carve/carve.git` | `cfb8d7bf` | 🔴 not a release | 156 past 0.1.3, 0 behind main |
 | `carve-php` | `carve` | `https://github.com/markup-carve/carve.git` | `3fdfd6e8` | 🔴 not a release | 143 past 0.1.3, 13 behind main |
-| `carve-rb` | `carve-rs` | `https://github.com/markup-carve/carve-rs#bd…` | `bd19414d` | 🔴 not a release | 106 past 0.1.3, 28 behind main |
+| `carve-rb` | `carve-rs` | `https://github.com/markup-carve/carve-rs#bd…` | `bd19414d` | 🔴 not a release | 106 past 0.1.3, 29 behind main |
 | `carve-rs` | `carve` | `https://github.com/markup-carve/carve.git` | `3fdfd6e8` | 🔴 not a release | 143 past 0.1.3, 13 behind main |
 | `carve-skill` | `carve` | `https://github.com/markup-carve/carve.git` | `6e0b1c68` | 🔴 not a release | 147 past 0.1.3, 9 behind main |
-| `carve-wasm` | `carve-rs` | `https://github.com/markup-carve/carve-rs#85…` | `85514c6b` | 🔴 not a release | 77 past 0.1.3, 57 behind main |
+| `carve-wasm` | `carve-rs` | `https://github.com/markup-carve/carve-rs#85…` | `85514c6b` | 🔴 not a release | 77 past 0.1.3, 58 behind main |
 | `carve-wysiwyg` | `carve-js` | `github:markup-carve/carve-js#2dc3232e426a93…` | `2dc3232e` | 🔴 not a release | 1 BEHIND 0.1.4, 138 behind main |
 | `carve-wysiwyg` | `carve-grammars` | `github:markup-carve/carve-grammars#7ef51b6a…` | `7ef51b6a` | 🔴 not a release | 3 BEHIND v0.1.4, 49 behind main |
 | `intellij-carve` | `carve` | `https://github.com/markup-carve/carve` | `b78950f2` | 🔴 not a release | 65 past 0.1.3, 91 behind main |
@@ -184,7 +216,6 @@ graph LR
 | `zed-carve` | `tree-sitter-carve` | `https://github.com/markup-carve/tree-sitter…` | - | 🟠 unpinned | no ref: tracks the default branch |
 | `sublime-carve-lsp` | `carve-lsp` | `0.1.2` | `0.1.2` | 🟡 older release | latest release is v0.1.3 |
 | `astro-carve` | `carve-js` | `^0.1.4` | `^0.1.4` | 🟦 range | a range floats to whatever the registry serves |
-| `carve-bench` | `carve-rs` | `{ package = "carve-lang", version = "=0.1.3" }` | `{ package = "carve-lang", version = "=0.1.3" }` | 🟦 range | a range floats to whatever the registry serves |
 | `carve-components` | `carve-js` | `^0.1.4` | `^0.1.4` | 🟦 range | a range floats to whatever the registry serves |
 | `carve-css` | `carve-js` | `^0.1.4` | `^0.1.4` | 🟦 range | a range floats to whatever the registry serves |
 | `carve-grammars` | `carve-js` | `^0.1.4` | `^0.1.4` | 🟦 range | a range floats to whatever the registry serves |
@@ -211,6 +242,7 @@ graph LR
 | `zensical-carve` | `carve-py` | `>=0.1.1,<0.2.0` | `>=0.1.1,<0.2.0` | 🟦 range | a range floats to whatever the registry serves |
 | `carve-bench` | `carve-js` | `0.1.4` | `0.1.4` | ✅ released | pinned at the latest release |
 | `carve-bench` | `carve-php` | `0.1.5` | `0.1.5` | ✅ released | pinned at the latest release |
+| `carve-bench` | `carve-rs` | `=0.1.3` | `0.1.3` | ✅ released | pinned at the latest release |
 | `carve-lsp` | `carve-js` | `0.1.4` | `0.1.4` | ✅ released | pinned at the latest release |
 | `carve-py` | `carve-rs` | `https://github.com/markup-carve/carve-rs#a3…` | `0.1.3` | ✅ released | the tag itself |
 | `pdf-to-carve` | `carve-py` | `==0.1.1` | `0.1.1` | ✅ released | pinned at the latest release |
