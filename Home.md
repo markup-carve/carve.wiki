@@ -2,6 +2,8 @@
 
 Canonical version + release-status table for every taggable repo in the `markup-carve` org.
 
+For the dependency side - who pins whom, and whether that pin is a release - see [Dependency Map](Dependency-Map), which is generated from the manifests by `node tools/dependency-map.mjs` in the `carve` repo. This page stays hand-written: the narrative, the release gotchas and the why are the part no generator should own.
+
 ## Versioning policy
 
 - **Every repo is versioned independently** with [SemVer](https://semver.org/). A bug fix on one repo ships as a patch (`x.y.Z`) on **that repo only** - no org-wide bump required. The 2026-08-10 coordinated release, for example, is spec `0.1.2`, JS `0.1.3`, Rust `0.1.2`, and PHP `0.1.4`.
