@@ -18,24 +18,24 @@ STAGE 0  the spec - everything downstream verifies against it
 
 STAGE 1  everything that pins only the spec
   carve-js                 0.1.5      +1
-  carve-php                0.1.6      +2
+  carve-php                0.1.6      +3
   carve-rs                 0.1.4      +6
 
 STAGE 2
   from carve-js
-    ├── astro-carve              UNRELEASED
-    ├── carve-components         UNRELEASED
+    ├── astro-carve              0.1.0
+    ├── carve-components         0.1.0
     ├── carve-css                0.1.0
     ├── carve-grammars           v0.1.5
     ├── carve-lsp                v0.1.4
-    ├── carve-skill              UNRELEASED
-    ├── docusaurus-carve         UNRELEASED
-    ├── eleventy-carve           UNRELEASED
+    ├── carve-skill              0.1.0
+    ├── docusaurus-carve         0.1.0
+    ├── eleventy-carve           0.1.0
     ├── obsidian-carve           UNRELEASED
     ├── pandoc-carve             0.1.3
     ├── tree-sitter-carve        0.1.4
-    ├── vite-plugin-carve        UNRELEASED
-    └── webpack-loader-carve     UNRELEASED
+    ├── vite-plugin-carve        0.1.0
+    └── webpack-loader-carve     0.1.0
   from carve-rs
     ├── carve-py                 v0.1.2  ~ carve
     ├── carve-rb                 v0.1.2  ~ carve
@@ -55,14 +55,14 @@ STAGE 3
   intellij-carve           0.1.6      +3  <- carve, carve-css, carve-js, carve-lsp
   jekyll-carve             v0.1.0     +7  <- carve-rb
   laravel-carve            0.1.5      +2  <- carve-grammars, carve-php  ~ carve
-  mkdocs-carve             UNRELEASED  <- carve-py
+  mkdocs-carve             0.1.0  <- carve-py
   pdf-to-carve             v0.1.1     +27  <- carve-py
   pygments-carve           UNRELEASED  <- carve, carve-grammars
   sublime-carve-lsp        0.1.1      +1  <- carve-lsp  ~ carve-js
   vscode-carve             v0.1.2     +12  <- carve, carve-js, carve-lsp
   wp-carve                 0.1.3      +5  <- carve-grammars, carve-js, carve-php, carve-php-media-embed  ~ carve
   zed-carve                v0.1.1     +5  <- tree-sitter-carve
-  zensical-carve           UNRELEASED  <- carve-py
+  zensical-carve           0.1.0  <- carve-py
 
 NOTHING DECLARED, BUT CI NAMES ONE  coupling rather than containment
   carve-go                 v0.1.2  ~ carve, carve-rs
@@ -419,7 +419,7 @@ flowchart LR
 | Consumer | Depends on | Declared | Resolves to | Verdict | Note |
 |---|---|---|---|---|---|
 | `carve` | `carve-grammars` | `github:markup-carve/carve-grammars#086d9603…` | `086d9603` | 🔴 not a release | 44 BEHIND v0.1.5, 44 behind main |
-| `carve` | `vite-plugin-carve` | `git+https://github.com/markup-carve/vite-pl…` | `0b355241` | 🔴 not a release | no release to compare against, 1 behind main |
+| `carve` | `vite-plugin-carve` | `git+https://github.com/markup-carve/vite-pl…` | `0b355241` | 🔴 not a release | 3 BEHIND 0.1.0, 3 behind main |
 | `carve-grammars` | `carve` | `https://github.com/markup-carve/carve` | `e3b0333f` | 🔴 not a release | 34 BEHIND 0.1.4, 44 behind main |
 | `carve-press` | `carve-js` | `github:markup-carve/carve-js#c00ef24da8cbc2…` | `c00ef24d` | 🔴 not a release | 37 BEHIND 0.1.5, 38 behind main |
 | `carve-press` | `carve-grammars` | `github:markup-carve/carve-grammars#4fe92d6c…` | `4fe92d6c` | 🔴 not a release | 3 BEHIND v0.1.5, 3 behind main |
