@@ -50,7 +50,7 @@ All four rs-backed bindings now embed released carve-rs 0.1.4 (`2e9c43f2`). Go, 
 
 | Repo | Package / Registry | Lang | Current | Pub | Notes |
 |---|---|---|---|---|---|
-| `carve-grammars` | npm `@markup-carve/carve-grammars` | Prism/hljs/TextMate/Tiptap | **`0.1.3`** | ✅ | **Released 2026-08-10 at `451b929e`, marked GitHub Latest, and registry-verified: npm `gitHead` matches the tag exactly.** Includes Tiptap 2+3 support, lossless preservation across all 892 corpus documents, 729/892 mounted render equivalence, and the formerly downstream-only footnote parse priorities. The old unscoped package stops at 0.1.1 and still needs deprecation (see Special cases). |
+| `carve-grammars` | npm `@markup-carve/carve-grammars` | Prism/hljs/TextMate/Tiptap | **`0.1.6`** | ✅ | **Released 2026-08-27 at `839a3241` by publishing the draft, and registry-verified: npm `dist-tags.latest` is `0.1.6`.** Makes the Tiptap bridge an editable round trip rather than lossless-until-first-edit: the serializer applies structured edits back to the authored source, so authored columns, blank-line ownership, delimiters, escapes and marker placement survive an edit. Also fixes nested-mark delimiters (`*bold with /italic/ inside*`), keeps a lazy line lazy, canonicalizes empty definition descriptions as `: {empty}`, and advances the pinned corpus `e3b0333` -> `b5b603d` (+60 documents). 0.1.4 and 0.1.5 shipped between this row's previous reading and now without the row being updated. |
 | `carve-components` | npm `@markup-carve/carve-components` | React/Vue | `0.1.0` (manifest) | ⬚ | Manifest already scoped; never published, no tag. |
 | `carve-lsp` | npm `@markup-carve/carve-lsp` | TS | **`0.1.3`** | ✅ | **Released 2026-08-18 at `f3ed9b00`; npm `0.1.3` is live and its `gitHead` matches the tag exactly.** Adds the expanded language-intelligence surface: workspace indexing, pull diagnostics, links, highlights, inlay hints, code lenses, selection ranges, range formatting, configuration, and richer completion. Follow-up issue #105 was fixed on `main` by making formatting preserve render-significant blank-line runs, fence-final blank lines, and line-block trailing spaces; a corpus-wide `toHtml(format(x)) == toHtml(x)` gate now protects the invariant. |
 | `carve-php-media-embed` | Packagist `markup-carve/carve-php-media-embed` | PHP | **`0.1.2`** | ✅ | **Released 2026-08-10 at `0b813161`; Packagist resolves that exact commit.** Requires carve-php ^0.1.4 and uses the tagged ^0.6 code-sniffer toolchain. |
@@ -141,6 +141,28 @@ Hard-won during the first publishes. Read before tagging anything.
 
 - **A `--draft` release stays invisible until someone publishes it - even when the tag and the registry publish already happened.** `carve-js` 0.1.0 was tagged, npm-published, and *still* showed no release for hours because the draft was never flipped; `carve-rs` 0.1.0 sat the same way (draft + no tag) after its manual `cargo publish` until the draft was flipped. Check `gh release list` for `Draft` after any release round.
 - **Publishing an old draft may not promote it to GitHub `Latest`.** On 2026-08-10, JS `0.1.3` and Rust `0.1.2` published and reached their registries while GitHub still labelled the preceding releases Latest. Verify `gh api repos/markup-carve/REPO/releases/latest --jq .tag_name`; if needed, PATCH the new release with `make_latest: "true"`.
+- **PUBLISH THE DRAFT; do not push the tag yourself.** Publishing a draft creates
+  its tag from `target_commitish`, and that tag creation fires the `on: push: tags:`
+  workflow, so ONE action does the whole release. Measured on `carve-grammars`
+  across four releases - the workflow starts 1 to 6 seconds after the release's
+  `published_at`, never before it:
+
+  | tag | published | workflow started |
+  | --- | --- | --- |
+  | `v0.1.6` | 23:42:26Z | 23:42:32Z |
+  | `v0.1.5` | 01:23:49Z | 01:23:50Z |
+  | `v0.1.4` | 16:38:45Z | 16:38:47Z |
+  | `v0.1.3` | 15:21:02Z | 15:21:04Z |
+
+  The tag-first path is two actions that must BOTH happen, and the second one is
+  the one people forget - which is exactly the "draft stays invisible" bullet
+  above, hit twice on `carve-js` 0.1.0 and `carve-rs` 0.1.0. Publishing the draft
+  cannot leave a draft behind, because the draft IS the trigger. Prefer it
+  wherever a repo's release workflow is tag-triggered.
+- **Do not read a green release run as "the registry has it".** Verify the
+  registry's own metadata, which is what an install resolves: for npm,
+  `curl -s https://registry.npmjs.org/@scope%2Fname | jq '.["dist-tags"].latest'`
+  rather than the GitHub UI or the run's exit status.
 - **The tag drives the deploy, so the notes must exist before/at tag time.**
 - **Never `gh release delete` mid-flow.** Fix and re-run (`gh run rerun <id>`). A re-run replays the workflow **as of the tagged commit** - if the fix landed after the tag, move the tag (`git push origin :refs/tags/X.Y.Z`, re-tag on updated `main`, push).
 - **Tag prefix is per-repo - ALWAYS read the target repo's `release.yml` `on.push.tags` glob before tagging.** The org is inconsistent: `carve-js` matches **bare** `[0-9]+.[0-9]+.[0-9]+` (tag `0.1.1`, no `v`), while `carve-lsp` matches `v[0-9]+.[0-9]+.[0-9]+` and `vscode-carve` matches `v*` (tag `v0.1.0`). Push the wrong prefix and the tag lands but the release workflow **never fires** - a silent no-op (hit 2026-07-15: pushed `v0.1.1` to carve-js, no publish; retagged bare `0.1.1`).
