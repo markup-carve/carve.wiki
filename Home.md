@@ -92,6 +92,12 @@ Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release
 | `mkdocs-carve` | PyPI `mkdocs-carve` | `0.1.0` (pyproject) | ⬚ | Renders `.crv` pages via carve-py. **Unblocked 2026-08-12**: depends on the released `carve-lang>=0.1.0` instead of a git revision, which PyPI would have refused outright (direct-URL dependency). Release workflow, RELEASING and CHANGELOG are in place and a `v0.1.0` draft release exists; needs the `pypi` environment, a credential, and the tag. |
 | `jekyll-carve` | RubyGems | **`v0.1.0`** | ✅ | **Released 2026-08-19**, live on RubyGems at `11be119`, declaring `carve-lang >= 0.1.1`. Held for months on purpose: the floor was `>= 0.1.0`, and 0.1.0 was the only carve-lang published - the pre-§25 engine - so every consumer would have resolved a vulnerable parser while the repo's own suite ran green against a patched git pin. The release gate now installs the built gem into a clean `GEM_HOME`, resolves `carve-lang` through the declared floor and renders the probe: `carve-lang 0.1.1 -> <img src="x.png" alt="a" srcset="">`. A floor is a claim about what resolves; that step checks it. |
 
+## Distribution
+
+| Repo | Channel | Current | Pub | Notes |
+|---|---|---|---|---|
+| `homebrew-carve` | Homebrew tap `markup-carve/carve` | **`0.1.0`** | ✅ | **Initial tap release published 2026-08-27 at `bc006197`.** Installs the `carve-rs` 0.1.4 binaries for macOS and Linux; the upstream release workflow generates and pushes the formula after publishing its platform assets. The formula passed the tap's eight-job macOS/Linux CI matrix, including the post-merge run. |
+
 ## Not tagged / released
 
 `awesome-carve` (curated link list), `symfony-carve-demo` and `laravel-carve-demo` (demo apps), `.github` (org meta), `carve-bench` (internal benchmarks).
