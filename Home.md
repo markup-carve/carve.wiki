@@ -13,7 +13,7 @@ For the dependency side - who pins whom, and whether that pin is a release - see
 
 ### Git tag naming
 
-There is no organization-wide requirement to prefix release tags with `v`. Preserve each repository's established tag history and release-workflow pattern. Pass the manifest/changelog version as a bare SemVer value (`0.1.4`); when a repository uses prefixed Git tags, pass that tag separately (`--tag v0.1.4`) to `scripts/pre-tag-check.sh`.
+**Bare SemVer tags are preferred** (`0.1.4`). Use a `v` prefix only when the release system used by that repository requires it; an existing `v`-tag history alone is not a reason to introduce the prefix in a new repository. Pass the manifest/changelog version as a bare SemVer value (`0.1.4`); when a release system requires a prefixed Git tag, pass that tag separately (`--tag v0.1.4`) to `scripts/pre-tag-check.sh`.
 
 Surveyed 2026-08-27 across the 30 active, non-fork repositories that have tags:
 
@@ -22,7 +22,7 @@ Surveyed 2026-08-27 across the 30 active, non-fork repositories that have tags:
 | Bare SemVer (`0.1.4`) | **18** | `carve`, `carve-js`, `carve-rs`, `carve-php`, `tree-sitter-carve`, `pandoc-carve`, `intellij-carve`, `homebrew-carve`, `sublime-carve`, `emacs-carve`, `vim-carve`, `helix-carve`, `symfony-carve`, `sublime-carve-lsp`, `shopware-carve`, `carve-php-media-embed`, `laravel-carve`, `wp-carve` |
 | v-prefixed SemVer (`v0.1.4`) | **12** | `carve-grammars`, `carve-lsp`, `vscode-carve`, `carve-rb`, `carve-py`, `carve-go`, `carve-wasm`, `carve-press`, `pdf-to-carve`, `zed-carve`, `carve-hexapdf`, `jekyll-carve` |
 
-For a repository with no tags yet, choose deliberately when preparing its first release and make its tag-trigger workflow, release documentation, and pre-tag check agree. Bare SemVer is the current majority and is already used by the core implementations and `tree-sitter-carve`; the `v` form remains valid where a repository has adopted it. Preparing a draft release does not authorize creating either tag.
+For a repository with no tags yet, default to bare SemVer and make its tag-trigger workflow, release documentation, and pre-tag check agree. Use the `v` form only if its release tooling requires that form. Preparing a draft release does not authorize creating either tag.
 
 Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release done, registry publish pending) · ⬚ unpublished · 🔒 registry-name blocked · n/a no registry (git tag is the artifact).
 
