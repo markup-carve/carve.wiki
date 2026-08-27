@@ -11,6 +11,19 @@ For the dependency side - who pins whom, and whether that pin is a release - see
 - **Satellites** (bindings, editors, integrations) track the core feature set but version on their own cadence - they may patch or add features between core minors.
 - **Pre-1.0:** breaking changes may land in a minor (`0.x`) per SemVer's 0.x clause. 1.0 is targeted once the spec is declared stable (see carve#65).
 
+### Git tag naming
+
+There is no organization-wide requirement to prefix release tags with `v`. Preserve each repository's established tag history and release-workflow pattern. Pass the manifest/changelog version as a bare SemVer value (`0.1.4`); when a repository uses prefixed Git tags, pass that tag separately (`--tag v0.1.4`) to `scripts/pre-tag-check.sh`.
+
+Surveyed 2026-08-27 across the 30 active, non-fork repositories that have tags:
+
+| Convention | Count | Repositories |
+|---|---:|---|
+| Bare SemVer (`0.1.4`) | **18** | `carve`, `carve-js`, `carve-rs`, `carve-php`, `tree-sitter-carve`, `pandoc-carve`, `intellij-carve`, `homebrew-carve`, `sublime-carve`, `emacs-carve`, `vim-carve`, `helix-carve`, `symfony-carve`, `sublime-carve-lsp`, `shopware-carve`, `carve-php-media-embed`, `laravel-carve`, `wp-carve` |
+| v-prefixed SemVer (`v0.1.4`) | **12** | `carve-grammars`, `carve-lsp`, `vscode-carve`, `carve-rb`, `carve-py`, `carve-go`, `carve-wasm`, `carve-press`, `pdf-to-carve`, `zed-carve`, `carve-hexapdf`, `jekyll-carve` |
+
+For a repository with no tags yet, choose deliberately when preparing its first release and make its tag-trigger workflow, release documentation, and pre-tag check agree. Bare SemVer is the current majority and is already used by the core implementations and `tree-sitter-carve`; the `v` form remains valid where a repository has adopted it. Preparing a draft release does not authorize creating either tag.
+
 Legend - Published: ✅ live on registry · ◑ partly (git tag + GitHub release done, registry publish pending) · ⬚ unpublished · 🔒 registry-name blocked · n/a no registry (git tag is the artifact).
 
 ## Core (lockstep on the normative snapshot)
