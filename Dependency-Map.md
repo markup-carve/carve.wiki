@@ -4,7 +4,7 @@ Every dependency one `markup-carve` repo declares on another, read from the mani
 
 **Generated - do not edit by hand.** `node tools/dependency-map.mjs` in the `carve` repo. The narrative half of the ecosystem lives on [Home](Home), which is hand-written on purpose; this page is only the part a machine can re-derive.
 
-Read 55 repositories, 61 edges, from each repository's default branch.
+Read 56 repositories, 61 edges, from each repository's default branch.
 
 ## What the verdicts mean
 
@@ -17,7 +17,7 @@ Read 55 repositories, 61 edges, from each repository's default branch.
 | 🔴 not a release | A commit that was never tagged. The build ships something no release names. |
 | ⬚ local | A path dependency. Pins nothing, and is fine inside one checkout. |
 
-🔴 not a release 20 · 🟠 unpinned 2 · 🟡 older release 6 · 🟦 range 24 · ✅ released 9
+🔴 not a release 19 · 🟠 unpinned 2 · 🟡 older release 5 · 🟦 range 24 · ✅ released 11
 
 ## The spine
 
@@ -48,7 +48,7 @@ flowchart LR
   carve -->|"0.1.4"| carve_js
   carve -->|"0.1.4"| carve_php
   carve -->|"0.1.4"| carve_rs
-  carve_rs -->|"f5e2a888"| carve_wasm
+  carve_rs -->|"0.1.4"| carve_wasm
   carve -->|"0.1.4"| carve_lsp
   carve_js -->|"0.1.5"| carve_lsp
   carve -->|"e3b0333f"| carve_grammars
@@ -65,7 +65,7 @@ flowchart LR
   class carve_js ok
   class carve_php ok
   class carve_rs ok
-  class carve_wasm bad
+  class carve_wasm ok
   class carve_lsp ok
   class carve_grammars bad
   class carve_components range
@@ -166,7 +166,7 @@ flowchart LR
     carve_py__zensical_carve["zensical-carve"]
   end
   carve_py -->|"=0.1.1,0.2.0"| carve_py__mkdocs_carve
-  carve_py -->|"0.1.1"| carve_py__pdf_to_carve
+  carve_py -->|"0.1.2"| carve_py__pdf_to_carve
   carve_py -->|"=0.1.1,0.2.0"| carve_py__zensical_carve
   subgraph fan_carve_lsp["uses carve-lsp"]
     carve_lsp(["carve-lsp"])
@@ -257,7 +257,7 @@ flowchart LR
   class carve_grammars__highlightjs_carve range
   class carve_grammars__pygments_carve bad
   class carve_py__mkdocs_carve range
-  class carve_py__pdf_to_carve old
+  class carve_py__pdf_to_carve ok
   class carve_py__zensical_carve range
   class carve_lsp__vscode_carve bad
   class carve_lsp__sublime_carve_lsp old
@@ -283,7 +283,6 @@ flowchart LR
 | `carve-press` | `carve-js` | `github:markup-carve/carve-js#c00ef24da8cbc2…` | `c00ef24d` | 🔴 not a release | 37 BEHIND 0.1.5, 38 behind main |
 | `carve-press` | `carve-grammars` | `github:markup-carve/carve-grammars#4fe92d6c…` | `4fe92d6c` | 🔴 not a release | 3 BEHIND v0.1.5, 3 behind main |
 | `carve-skill` | `carve` | `https://github.com/markup-carve/carve.git` | `a58560e3` | 🔴 not a release | 90 BEHIND 0.1.4, 98 behind main |
-| `carve-wasm` | `carve-rs` | `https://github.com/markup-carve/carve-rs#f5…` | `f5e2a888` | 🔴 not a release | 68 BEHIND 0.1.4, 72 behind main |
 | `carve-wysiwyg` | `carve-js` | `github:markup-carve/carve-js#2dc3232e426a93…` | `2dc3232e` | 🔴 not a release | 256 BEHIND 0.1.5, 257 behind main |
 | `carve-wysiwyg` | `carve-grammars` | `github:markup-carve/carve-grammars#7ef51b6a…` | `7ef51b6a` | 🔴 not a release | 62 BEHIND v0.1.5, 62 behind main |
 | `obsidian-carve` | `carve-js` | `github:markup-carve/carve-js#3ba8ba327d79d5…` | `3ba8ba32` | 🔴 not a release | 164 BEHIND 0.1.5, 165 behind main |
@@ -301,7 +300,6 @@ flowchart LR
 | `carve-bench` | `carve-js` | `0.1.4` | `0.1.4` | 🟡 older release | latest release is 0.1.5 |
 | `carve-bench` | `carve-php` | `0.1.5` | `0.1.5` | 🟡 older release | latest release is 0.1.6 |
 | `carve-bench` | `carve-rs` | `=0.1.3` | `0.1.3` | 🟡 older release | latest release is 0.1.4 |
-| `pdf-to-carve` | `carve-py` | `==0.1.1` | `0.1.1` | 🟡 older release | latest release is v0.1.2 |
 | `sublime-carve-lsp` | `carve-lsp` | `0.1.2` | `0.1.2` | 🟡 older release | latest release is v0.1.4 |
 | `tree-sitter-carve` | `carve-js` | `0.1.4` | `0.1.4` | 🟡 older release | latest release is 0.1.5 |
 | `astro-carve` | `carve-js` | `^0.1.4` | `^0.1.4` | 🟦 range | a range floats to whatever the registry serves |
@@ -336,11 +334,13 @@ flowchart LR
 | `carve-py` | `carve-rs` | `https://github.com/markup-carve/carve-rs#2e…` | `0.1.4` | ✅ released | the tag itself |
 | `carve-rb` | `carve-rs` | `https://github.com/markup-carve/carve-rs#2e…` | `0.1.4` | ✅ released | the tag itself |
 | `carve-rs` | `carve` | `https://github.com/markup-carve/carve.git` | `0.1.4` | ✅ released | the tag itself |
+| `carve-wasm` | `carve-rs` | `https://github.com/markup-carve/carve-rs#2e…` | `0.1.4` | ✅ released | the tag itself |
 | `intellij-carve` | `carve` | `https://github.com/markup-carve/carve` | `0.1.4` | ✅ released | the tag itself |
+| `pdf-to-carve` | `carve-py` | `==0.1.2` | `0.1.2` | ✅ released | pinned at the latest release |
 
 ## No org dependency DECLARED
 
 These declare nothing in a manifest. Several still depend on the org - a vendored grammar, an embedded wasm build, a copied query file - and that kind of dependency is invisible here by construction. Absence from the table above is not independence.
 
-`.github`, `awesome-carve`, `emacs-carve`, `vim-carve`, `sublime-carve`, `carve-go`, `helix-carve`, `hugo-carve`, `carve-pdf`, `carve-sile`, `pandoc-format-fidelity`, `zensical-carve-demo`, `homebrew-carve`
+`.github`, `awesome-carve`, `emacs-carve`, `vim-carve`, `sublime-carve`, `carve-go`, `helix-carve`, `hugo-carve`, `carve-pdf`, `carve-sile`, `pandoc-format-fidelity`, `zensical-carve-demo`, `homebrew-carve`, `rouge-carve`
 
