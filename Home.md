@@ -2,6 +2,8 @@
 
 Canonical version + release-status table for every taggable repo in the `markup-carve` org.
 
+For parser implementations and the proposed single-parser model, see [Parser Architecture](Parser-Architecture).
+
 For the dependency side - who pins whom, and whether that pin is a release - see [Dependency Map](Dependency-Map), which is generated from the manifests by `node tools/dependency-map.mjs` in the `carve` repo. This page stays hand-written: the narrative, the release gotchas and the why are the part no generator should own.
 
 ## Versioning policy
