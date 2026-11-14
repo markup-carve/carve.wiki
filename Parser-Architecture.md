@@ -16,7 +16,7 @@ The 0.2 block rules were written so that the model under "Long-term goal" needs 
 4. The JavaScript engine is the reference. A port starts after it is proven, Rust first, then PHP.
 5. Rust uses events in flat buffers, an arena tree with enum nodes, and byte ranges into the source.
 6. PHP uses the same passes and stages. Whether it keeps a separate event layer is decided by a measurement, not by this page.
-7. The 0.1 event-route drafts (carve-rs PR #3490, carve-js PR #3536) are not continued.
+7. The 0.1 event-route drafts (carve-rs PR #3490, carve-js PR #3536) are closed and not continued.
 8. A direct event-to-HTML consumer is not part of 0.2.0.
 
 ### What carve-js `v2/` does
@@ -54,14 +54,14 @@ Ports start after the JavaScript engine is proven, Rust first.
 | PHP | The same two passes and stages. Whether events are a separate layer or the block pass builds node objects on its stack is decided by a measurement of the block pass both ways, because an event layer costs more in PHP than in the other two. |
 | JS | As built in `v2/`. A direct event-to-HTML consumer is the known lever for the remaining distance to commonmark.js and is not planned before 0.2.0. |
 
-[carve-rs PR #3490](https://github.com/markup-carve/carve-rs/pull/3490) and [carve-js PR #3536](https://github.com/markup-carve/carve-js/pull/3536) stay drafts for 0.1 and are not continued. PR #3490 measured that an event route nearly halves parse CPU in Rust, and its sole-parser trial failed on 0.1 rules that 0.2 removed. Both results went into this decision.
+[carve-rs PR #3490](https://github.com/markup-carve/carve-rs/pull/3490) and [carve-js PR #3536](https://github.com/markup-carve/carve-js/pull/3536) were closed on 2026-11-14 without merge. PR #3490 measured that an event route nearly halves parse CPU in Rust, and its sole-parser trial failed on 0.1 rules that 0.2 removed. Both results went into this decision.
 
 ## Current Carve engines (0.1)
 
 | Engine | Production parser model | Current experiment |
 | --- | --- | --- |
-| [carve-js](https://github.com/markup-carve/carve-js/tree/main/src/parse) | Line-oriented block lexer and recursive block parser, then inline scanning and an owned AST. | [PR #3536](https://github.com/markup-carve/carve-js/pull/3536) adds an opt-in cursor prototype. Production `parse()` still uses the established parser. |
-| [carve-rs](https://github.com/markup-carve/carve-rs/blob/main/src/parse.rs) | The default build tries an event route first and uses the established line reader when that route declines. Both produce the public owned AST. | [PR #3490](https://github.com/markup-carve/carve-rs/pull/3490) extends event-route coverage. It does not remove the fallback. |
+| [carve-js](https://github.com/markup-carve/carve-js/tree/main/src/parse) | Line-oriented block lexer and recursive block parser, then inline scanning and an owned AST. | [PR #3536](https://github.com/markup-carve/carve-js/pull/3536) added an opt-in cursor prototype (closed 2026-11-14, see above). Production `parse()` uses the established parser. |
+| [carve-rs](https://github.com/markup-carve/carve-rs/blob/main/src/parse.rs) | The default build tries an event route first and uses the established line reader when that route declines. Both produce the public owned AST. | [PR #3490](https://github.com/markup-carve/carve-rs/pull/3490) extended event-route coverage without removing the fallback (closed 2026-11-14, see above). |
 | [carve-php](https://github.com/markup-carve/carve-php/blob/main/src/Parser/BlockParser.php) | Stateful block parser with nested block parsing, inline parsing, and a document tree. | No replacement is proposed for the current major version. See the long-term goal below. |
 
 The spec repository is not a runtime parser. The engines share grammar and tests, not parser source code.
