@@ -4,7 +4,7 @@ Every dependency one `markup-carve` repo declares on another, read from the mani
 
 **Generated - do not edit by hand.** `node tools/dependency-map.mjs` in the `carve` repo. The narrative half of the ecosystem lives on [Home](Home), which is hand-written on purpose; this page is only the part a machine can re-derive.
 
-Read 71 repositories, 207 edges, from each repository's default branch.
+Read 71 repositories, 206 edges, from each repository's default branch.
 
 ## Release order
 
@@ -39,7 +39,7 @@ STAGE 4
   carve-ast2-lab           UNRELEASED  <- carve, carve-js
   carve-conformance        UNRELEASED  <- carve, carve-js
   carve-grammars           v0.1.24      <- carve-js (carve-grammars#904 pending)  <- carve, carve-js
-  carve-php                0.1.17     +2  <- carve  ~ carve-grammars
+  carve-php                0.1.18  <- carve  ~ carve-grammars
   carve-proofs             UNRELEASED  <- carve, carve-js
   carve-rs                 0.1.14     +4  <- carve  ~ carve-grammars
   carve-skill              0.1.9        <- carve-js (carve-skill#227 pending)  <- carve, carve-js
@@ -54,7 +54,7 @@ STAGE 5
   carve-php-media-embed    0.1.7        <- carve-php (carve-php-media-embed#25 pending)  <- carve-php
   carve-press              v0.1.10      <- carve-js (carve-press#123 pending)  <- carve-grammars, carve-js  ~ carve
   carve-py                 v0.1.13      <- carve-rs (carve-py#132 pending)  <- carve-rs  ~ carve, carve-rb
-  carve-rb                 v0.1.14      <- carve-rs (carve-rb#265 pending)  <- carve-rs  ~ carve
+  carve-rb                 v0.1.14    +1  <- carve-rs (carve-rb#265 pending)  <- carve-rs  ~ carve
   carve-wasm               v0.1.12      <- carve-rs (carve-wasm#202 pending)  <- carve-rs  ~ carve, carve-rb
   carve-wysiwyg            UNRELEASED   <- carve-js (carve-wysiwyg#86 pending), carve-css (carve-wysiwyg#86 pending), carve-grammars (carve-wysiwyg#86 pending)  <- carve-css, carve-grammars, carve-js
   docling-carve            0.1.2        <- carve-rs (docling-carve#25 pending)  <- carve-rs
@@ -69,7 +69,7 @@ STAGE 5
   obsidian-carve           0.1.7        <- carve-js (obsidian-carve#106 pending), carve-grammars (obsidian-carve#106 pending), carve-lsp (obsidian-carve#106 pending)  <- carve-grammars, carve-js, carve-lsp
   pygments-carve           0.1.5  <- carve, carve-grammars
   reveal-carve             0.1.6        <- carve-grammars (reveal-carve#51 pending), carve-js (reveal-carve#51 pending), carve-js (reveal-carve#51 pending)  <- carve-grammars, carve-js
-  shopware-carve           0.1.10       <- carve-php (shopware-carve#120 pending), carve-php (shopware-carve#113 pending)  <- carve-php  ~ carve
+  shopware-carve           0.1.10       <- carve-php (shopware-carve#113 pending)  <- carve-php  ~ carve
   symfony-carve            0.1.7        <- carve-php (symfony-carve#36 pending)  <- carve-php  ~ carve
   tempest-carve            0.1.3        <- carve-php (tempest-carve#26 pending)  <- carve-php
   vscode-carve             v0.1.18      <- carve-js (vscode-carve#450 pending), carve-lsp (vscode-carve#450 pending), carve-css (vscode-carve#450 pending), carve-grammars (vscode-carve#450 pending)  <- carve, carve-css, carve-grammars, carve-js, carve-lsp
@@ -117,7 +117,7 @@ The spec's own devDependencies are left out of the layering: `carve` dev-depends
 | ⬚ local | A path dependency. Pins nothing, and is fine inside one checkout. |
 | 🔗 undeclared | No manifest declares it; the repo's own CI checks the target out. Coupling rather than containment, and it pins nothing by construction. |
 
-🔴 not a release 68 · 🟠 unpinned 1 · 🟠 unpinned-vendor 1 · 🟡 older release 15 · 🟦 range 61 · 🔗 undeclared 26 · ✅ released 35
+🔴 not a release 68 · 🟠 unpinned 1 · 🟠 unpinned-vendor 1 · 🟡 older release 16 · 🟦 range 60 · 🔗 undeclared 26 · ✅ released 34
 
 ## The spine
 
@@ -376,7 +376,6 @@ flowchart LR
     carve_php__symfony_carve_demo["symfony-carve-demo"]
     carve_php__shopware_carve["shopware-carve"]
     carve_php__shopware_carve["shopware-carve"]
-    carve_php__shopware_carve["shopware-carve"]
     carve_php__carve_bench["carve-bench"]
     carve_php__carve_php_media_embed["carve-php-media-embed"]
     carve_php__carve_php_media_embed["carve-php-media-embed"]
@@ -399,7 +398,6 @@ flowchart LR
   carve_php -->|"^0.1.17"| carve_php__symfony_carve_demo
   carve_php -->|"pending #31"| carve_php__symfony_carve_demo
   carve_php -->|"^0.1.17"| carve_php__shopware_carve
-  carve_php -->|"pending #120"| carve_php__shopware_carve
   carve_php -->|"pending #113"| carve_php__shopware_carve
   carve_php -->|"0.1.17"| carve_php__carve_bench
   carve_php -->|"^0.1.17"| carve_php__carve_php_media_embed
@@ -648,7 +646,7 @@ flowchart LR
   class carve_php__symfony_carve range
   class carve_php__symfony_carve_demo range
   class carve_php__shopware_carve range
-  class carve_php__carve_bench ok
+  class carve_php__carve_bench old
   class carve_php__carve_php_media_embed range
   class carve_php__laravel_carve range
   class carve_php__laravel_carve_demo range
@@ -784,6 +782,7 @@ flowchart LR
 | `zed-carve` | `tree-sitter-carve` | `https://github.com/markup-carve/tree-sitter…` | - | 🟠 unpinned | no ref: tracks the default branch |
 | `carve-ast2-lab` | `carve-js` | `0.1.14` | `0.1.14` | 🟡 older release | latest release is 0.1.17 |
 | `carve-bench` | `carve-js` | `0.1.16` | `0.1.16` | 🟡 older release | latest release is 0.1.17 |
+| `carve-bench` | `carve-php` | `0.1.17` | `0.1.17` | 🟡 older release | latest release is 0.1.18 |
 | `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#130a0423658b74…` | `0.1.16` | 🟡 older release | the 0.1.16 tag; latest is 0.1.17 |
 | `carve-css` | `carve-js` | `0.1.16` | `0.1.16` | 🟡 older release | latest release is 0.1.17 |
 | `carve-skill` | `carve-js` | `0.1.16` | `0.1.16` | 🟡 older release | latest release is 0.1.17 |
@@ -857,8 +856,7 @@ flowchart LR
 | `rouge-carve` | `carve` | `-` | - | 🔗 undeclared | named in .github/workflows/ci.yml, not in any manifest |
 | `shopware-carve` | `carve-php` | `^0.1.17` | `^0.1.17` | 🟦 range | a range floats to whatever the registry serves |
 | `shopware-carve` | `carve` | `-` | - | 🔗 undeclared | named in .github/workflows/engine-drift.yml, not in any manifest |
-| `shopware-carve` | `carve-php` | `dev-next2#0f547121adf666fda67828ab37a6d9e2f…` | `dev-next2#0f547121adf666fda67828ab37a6d9e2fd70d418` | 🟦 range (pending shopware-carve#120) | a range floats to whatever the registry serves |
-| `shopware-carve` | `carve-php` | `dev-next2#fd4a883ce2d543f6ab555bb08322bc7c6…` | `dev-next2#fd4a883ce2d543f6ab555bb08322bc7c616ecb17` | 🟦 range (pending shopware-carve#113) | a range floats to whatever the registry serves |
+| `shopware-carve` | `carve-php` | `dev-next2#0f547121adf666fda67828ab37a6d9e2f…` | `dev-next2#0f547121adf666fda67828ab37a6d9e2fd70d418` | 🟦 range (pending shopware-carve#113) | a range floats to whatever the registry serves |
 | `sublime-carve-lsp` | `carve-js` | `-` | - | 🔗 undeclared | named in .github/workflows/engine-drift.yml, not in any manifest |
 | `symfony-carve` | `carve-php` | `^0.1.17` | `^0.1.17` | 🟦 range | a range floats to whatever the registry serves |
 | `symfony-carve` | `carve` | `-` | - | 🔗 undeclared | named in .github/workflows/engine-drift.yml, not in any manifest |
@@ -886,7 +884,6 @@ flowchart LR
 | `zensical-carve` | `carve-py` | `@ git+https://github.com/markup-carve/carve…` | `@ git+https://github.com/markup-carve/carve-py@8444f42cb4c2a73517be9781144f57d8fff5960d` | 🟦 range (pending zensical-carve#51) | a range floats to whatever the registry serves |
 | `carve` | `carve-grammars` | `github:markup-carve/carve-grammars#7049c3bd…` | `v0.1.24` | ✅ released | the tag itself |
 | `carve-bench` | `carve-rs` | `=0.1.14` | `0.1.14` | ✅ released | pinned at the latest release |
-| `carve-bench` | `carve-php` | `0.1.17` | `0.1.17` | ✅ released | pinned at the latest release |
 | `carve-grammars` | `carve` | `https://github.com/markup-carve/carve` | `0.1.14` | ✅ released | the tag itself |
 | `carve-grammars` | `carve-js` | `0.1.17` | `0.1.17` | ✅ released | pinned at the latest release |
 | `carve-js` | `carve` | `https://github.com/markup-carve/carve.git` | `0.1.14` | ✅ released | the tag itself |
