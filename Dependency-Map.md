@@ -4,7 +4,7 @@ Every dependency one `markup-carve` repo declares on another, read from the mani
 
 **Generated - do not edit by hand.** `node tools/dependency-map.mjs` in the `carve` repo. The narrative half of the ecosystem lives on [Home](Home), which is hand-written on purpose; this page is only the part a machine can re-derive.
 
-Read 75 repositories, 139 edges, from each repository's default branch.
+Read 75 repositories, 140 edges, from each repository's default branch.
 
 ## Release order
 
@@ -14,11 +14,11 @@ Within a stage there is no order - those repos do not depend on each other, so t
 
 ```text
 STAGE 0  the spec - everything downstream verifies against it
-  carve                    0.2.2      +6
+  carve                    0.2.2      +8
 
 STAGE 1  everything that pins only the spec
   cakephp-carve            0.2.1
-  carve-js                 0.2.2      +4
+  carve-js                 0.2.2      +5
   carve-php-chat           0.2.1
   carve-php-media-embed    0.2.1
   carve-py                 v0.2.2  ~ carve
@@ -53,14 +53,14 @@ STAGE 2
     └── pdf-to-carve             v0.2.3  <- carve-py
 
 STAGE 3
-  carve                    0.2.2      +6  <- carve-lsp, carve-rs  ~ carve-php
+  carve                    0.2.2      +8  <- carve-lsp, carve-rs  ~ carve-php
   carve-pdf                0.2.2  <- carve-css
   sublime-carve-lsp        0.2.2  <- carve-lsp  ~ carve-js
 
 STAGE 4
   carve-ast2-lab           UNRELEASED  <- carve, carve-js
   carve-conformance        UNRELEASED  <- carve, carve-js
-  carve-grammars           v0.2.5     +7  <- carve, carve-js
+  carve-grammars           v0.2.5     +16  <- carve, carve-js
   carve-proofs             UNRELEASED  <- carve, carve-js
   carve-skill              0.2.2  <- carve, carve-js
   pandoc-carve             0.2.2  <- carve, carve-js
@@ -69,7 +69,7 @@ STAGE 5
   astro-carve              0.2.2  <- carve-grammars, carve-js
   browser-carve            0.2.1  <- carve-grammars, carve-js
   carve-press              v0.2.2  <- carve-grammars, carve-js  ~ carve
-  carve-wysiwyg            UNRELEASED  <- carve-grammars, carve-js
+  carve-wysiwyg            UNRELEASED   <- carve-grammars (carve-wysiwyg#113 pending)  <- carve-grammars, carve-js
   docusaurus-carve         0.2.1  <- carve-grammars, carve-js
   eleventy-carve           0.2.2  <- carve-grammars, carve-js
   emacs-carve              0.2.1  <- carve-grammars
@@ -93,7 +93,7 @@ NOTHING DECLARED, BUT CI NAMES ONE  coupling rather than containment
   rouge-carve              0.2.1  ~ carve
 
 NOTHING FOUND EITHER WAY  release whenever, in any order
-  carve-php                0.2.2      +2
+  carve-php                0.2.2      +6
   carve-sile               UNRELEASED
   kate-carve               0.2.1
   sublime-carve            0.2.1
@@ -122,7 +122,7 @@ The spec's own devDependencies are left out of the layering: `carve` dev-depends
 | ⬚ local | A path dependency. Pins nothing, and is fine inside one checkout. |
 | 🔗 undeclared | No manifest declares it; the repo's own CI checks the target out. Coupling rather than containment, and it pins nothing by construction. |
 
-🔴 not a release 15 · 🟠 unpinned 1 · 🟠 unpinned-vendor 1 · 🟡 older release 8 · 🟦 range 30 · 🔗 undeclared 26 · ✅ released 58
+🔴 not a release 16 · 🟠 unpinned 1 · 🟠 unpinned-vendor 1 · 🟡 older release 7 · 🟦 range 30 · 🔗 undeclared 26 · ✅ released 59
 
 ## The spine
 
@@ -162,7 +162,7 @@ flowchart LR
   carve -->|"0.2.2"| carve_lsp
   carve_js -->|"0.2.2"| carve_lsp
   carve -->|"0.2.2"| carve_grammars
-  carve_js -->|"0.2.1"| carve_grammars
+  carve_js -->|"0.2.2"| carve_grammars
   carve_js -->|"^0.2.1"| carve_components
   carve_rs -->|"0.2.2"| carve_py
   carve -->|"?"| carve_py
@@ -180,7 +180,7 @@ flowchart LR
   class carve_rs undefined
   class carve_wasm undefined
   class carve_lsp ok
-  class carve_grammars old
+  class carve_grammars ok
   class carve_components range
   class carve_py undefined
   class carve_go undefined
@@ -274,6 +274,45 @@ flowchart LR
   carve_js -->|"pending #13"| carve_js__unified_carve
   carve_js -->|"vendored"| carve_js__orca_carve
   carve_js -->|"^0.2.1"| carve_js__browser_carve
+  subgraph fan_carve_grammars["uses carve-grammars"]
+    carve_grammars(["carve-grammars"])
+    carve_grammars__vscode_carve["vscode-carve"]
+    carve_grammars__wp_carve["wp-carve"]
+    carve_grammars__wp_carve["wp-carve"]
+    carve_grammars__intellij_carve["intellij-carve"]
+    carve_grammars__carve_wysiwyg["carve-wysiwyg"]
+    carve_grammars__carve_wysiwyg["carve-wysiwyg"]
+    carve_grammars__eleventy_carve["eleventy-carve"]
+    carve_grammars__astro_carve["astro-carve"]
+    carve_grammars__carve_press["carve-press"]
+    carve_grammars__docusaurus_carve["docusaurus-carve"]
+    carve_grammars__obsidian_carve["obsidian-carve"]
+    carve_grammars__obsidian_carve["obsidian-carve"]
+    carve_grammars__highlightjs_carve["highlightjs-carve"]
+    carve_grammars__pygments_carve["pygments-carve"]
+    carve_grammars__reveal_carve["reveal-carve"]
+    carve_grammars__orca_carve["orca-carve"]
+    carve_grammars__browser_carve["browser-carve"]
+    carve_grammars__emacs_carve["emacs-carve"]
+  end
+  carve_grammars -->|"0.2.5"| carve_grammars__vscode_carve
+  carve_grammars -->|"0.2.5"| carve_grammars__wp_carve
+  carve_grammars -->|"pending #282"| carve_grammars__wp_carve
+  carve_grammars -->|"v0.2.5"| carve_grammars__intellij_carve
+  carve_grammars -->|"0.2.5"| carve_grammars__carve_wysiwyg
+  carve_grammars -->|"pending #113"| carve_grammars__carve_wysiwyg
+  carve_grammars -->|"^0.2.5"| carve_grammars__eleventy_carve
+  carve_grammars -->|"0.2.5"| carve_grammars__astro_carve
+  carve_grammars -->|"0.2.5"| carve_grammars__carve_press
+  carve_grammars -->|"0.2.5"| carve_grammars__docusaurus_carve
+  carve_grammars -->|"0.2.5"| carve_grammars__obsidian_carve
+  carve_grammars -->|"carve-grammars"| carve_grammars__obsidian_carve
+  carve_grammars -->|"0.2.5"| carve_grammars__highlightjs_carve
+  carve_grammars -->|"v0.2.5"| carve_grammars__pygments_carve
+  carve_grammars -->|"^0.2.5"| carve_grammars__reveal_carve
+  carve_grammars -->|"vendored"| carve_grammars__orca_carve
+  carve_grammars -->|"^0.2.2"| carve_grammars__browser_carve
+  carve_grammars -->|"?"| carve_grammars__emacs_carve
   subgraph fan_carve["uses carve"]
     carve(["carve"])
     carve__vscode_carve["vscode-carve"]
@@ -311,43 +350,6 @@ flowchart LR
   carve -->|"d20ebd94"| carve__carve_conformance
   carve -->|"0.2.2"| carve__carve_conformance
   carve -->|"2d8e545e"| carve__carve_ast2_lab
-  subgraph fan_carve_grammars["uses carve-grammars"]
-    carve_grammars(["carve-grammars"])
-    carve_grammars__vscode_carve["vscode-carve"]
-    carve_grammars__wp_carve["wp-carve"]
-    carve_grammars__wp_carve["wp-carve"]
-    carve_grammars__intellij_carve["intellij-carve"]
-    carve_grammars__carve_wysiwyg["carve-wysiwyg"]
-    carve_grammars__eleventy_carve["eleventy-carve"]
-    carve_grammars__astro_carve["astro-carve"]
-    carve_grammars__carve_press["carve-press"]
-    carve_grammars__docusaurus_carve["docusaurus-carve"]
-    carve_grammars__obsidian_carve["obsidian-carve"]
-    carve_grammars__obsidian_carve["obsidian-carve"]
-    carve_grammars__highlightjs_carve["highlightjs-carve"]
-    carve_grammars__pygments_carve["pygments-carve"]
-    carve_grammars__reveal_carve["reveal-carve"]
-    carve_grammars__orca_carve["orca-carve"]
-    carve_grammars__browser_carve["browser-carve"]
-    carve_grammars__emacs_carve["emacs-carve"]
-  end
-  carve_grammars -->|"0.2.5"| carve_grammars__vscode_carve
-  carve_grammars -->|"0.2.5"| carve_grammars__wp_carve
-  carve_grammars -->|"pending #282"| carve_grammars__wp_carve
-  carve_grammars -->|"v0.2.5"| carve_grammars__intellij_carve
-  carve_grammars -->|"0.2.5"| carve_grammars__carve_wysiwyg
-  carve_grammars -->|"^0.2.5"| carve_grammars__eleventy_carve
-  carve_grammars -->|"0.2.5"| carve_grammars__astro_carve
-  carve_grammars -->|"0.2.5"| carve_grammars__carve_press
-  carve_grammars -->|"0.2.5"| carve_grammars__docusaurus_carve
-  carve_grammars -->|"0.2.5"| carve_grammars__obsidian_carve
-  carve_grammars -->|"carve-grammars"| carve_grammars__obsidian_carve
-  carve_grammars -->|"0.2.5"| carve_grammars__highlightjs_carve
-  carve_grammars -->|"v0.2.5"| carve_grammars__pygments_carve
-  carve_grammars -->|"^0.2.5"| carve_grammars__reveal_carve
-  carve_grammars -->|"vendored"| carve_grammars__orca_carve
-  carve_grammars -->|"^0.2.2"| carve_grammars__browser_carve
-  carve_grammars -->|"?"| carve_grammars__emacs_carve
   subgraph fan_carve_php["uses carve-php"]
     carve_php(["carve-php"])
     carve_php__wp_carve["wp-carve"]
@@ -513,6 +515,21 @@ flowchart LR
   class carve_js__unified_carve bad
   class carve_js__orca_carve undefined
   class carve_js__browser_carve range
+  class carve_grammars__vscode_carve ok
+  class carve_grammars__wp_carve bad
+  class carve_grammars__intellij_carve ok
+  class carve_grammars__carve_wysiwyg bad
+  class carve_grammars__eleventy_carve range
+  class carve_grammars__astro_carve ok
+  class carve_grammars__carve_press ok
+  class carve_grammars__docusaurus_carve ok
+  class carve_grammars__obsidian_carve loose
+  class carve_grammars__highlightjs_carve ok
+  class carve_grammars__pygments_carve ok
+  class carve_grammars__reveal_carve range
+  class carve_grammars__orca_carve undefined
+  class carve_grammars__browser_carve range
+  class carve_grammars__emacs_carve undefined
   class carve__vscode_carve ok
   class carve__wp_carve undefined
   class carve__intellij_carve ok
@@ -529,21 +546,6 @@ flowchart LR
   class carve__carve_proofs bad
   class carve__carve_conformance bad
   class carve__carve_ast2_lab bad
-  class carve_grammars__vscode_carve ok
-  class carve_grammars__wp_carve bad
-  class carve_grammars__intellij_carve ok
-  class carve_grammars__carve_wysiwyg ok
-  class carve_grammars__eleventy_carve range
-  class carve_grammars__astro_carve ok
-  class carve_grammars__carve_press ok
-  class carve_grammars__docusaurus_carve ok
-  class carve_grammars__obsidian_carve loose
-  class carve_grammars__highlightjs_carve ok
-  class carve_grammars__pygments_carve ok
-  class carve_grammars__reveal_carve range
-  class carve_grammars__orca_carve undefined
-  class carve_grammars__browser_carve range
-  class carve_grammars__emacs_carve undefined
   class carve_php__wp_carve ok
   class carve_php__symfony_carve range
   class carve_php__symfony_carve_demo range
@@ -592,27 +594,27 @@ flowchart LR
 
 | Consumer | Depends on | Declared | Resolves to | Verdict | Note |
 |---|---|---|---|---|---|
-| `carve-ast2-lab` | `carve` | `https://github.com/markup-carve/carve.git` | `2d8e545e` | 🔴 not a release | 2877 BEHIND 0.2.2, 2883 behind main |
-| `carve-compat` | `carve-js` | `git+https://github.com/markup-carve/carve-j…` | `00fed5fe` | 🔴 not a release | 3738 BEHIND 0.2.2, 3742 behind main |
-| `carve-conformance` | `carve` | `https://github.com/markup-carve/carve.git` | `d20ebd94` | 🔴 not a release | 3787 BEHIND 0.2.2, 3793 behind main |
-| `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#c5df77f658c80a…` | `c5df77f6` | 🔴 not a release | 3922 BEHIND 0.2.2, 3926 behind main |
-| `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#6d02fa7062dd03…` | `6d02fa70` | 🔴 not a release | 3782 BEHIND 0.2.2, 3786 behind main |
-| `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#a01cf96a2555e6…` | `a01cf96a` | 🔴 not a release | 3810 BEHIND 0.2.2, 3814 behind main |
-| `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#5001ebb049eda7…` | `5001ebb0` | 🔴 not a release | 3806 BEHIND 0.2.2, 3810 behind main |
-| `carve-proofs` | `carve` | `https://github.com/markup-carve/carve.git` | `d20ebd94` | 🔴 not a release | 3787 BEHIND 0.2.2, 3793 behind main |
-| `carve-proofs` | `carve-js` | `github:markup-carve/carve-js#c5df77f658c80a…` | `c5df77f6` | 🔴 not a release | 3922 BEHIND 0.2.2, 3926 behind main |
-| `carve-proofs` | `carve-js` | `github:markup-carve/carve-js#6d02fa7062dd03…` | `6d02fa70` | 🔴 not a release | 3782 BEHIND 0.2.2, 3786 behind main |
-| `carve-proofs` | `carve-js` | `github:markup-carve/carve-js#8fe00fd672e1d9…` | `8fe00fd6` | 🔴 not a release | 1 past 0.2.2, 3815 behind main |
-| `carve-proofs` | `carve-js` | `github:markup-carve/carve-js#5001ebb049eda7…` | `5001ebb0` | 🔴 not a release | 3806 BEHIND 0.2.2, 3810 behind main |
-| `unified-carve` | `carve-js` | `github:markup-carve/carve-js#33741febd8dfae…` | `33741feb` | 🔴 not a release (pending unified-carve#13) | 350 BEHIND 0.2.2, 354 behind main |
-| `wp-carve` | `carve-js` | `github:markup-carve/carve-js#df863f0adbcb39…` | `df863f0a` | 🔴 not a release (pending wp-carve#282) | 4 past 0.2.2, 0 behind main |
-| `wp-carve` | `carve-grammars` | `github:markup-carve/carve-grammars#453bd789…` | `453bd789` | 🔴 not a release (pending wp-carve#282) | 7 past v0.2.5, 0 behind main |
+| `carve-ast2-lab` | `carve` | `https://github.com/markup-carve/carve.git` | `2d8e545e` | 🔴 not a release | 2877 BEHIND 0.2.2, 2885 behind main |
+| `carve-compat` | `carve-js` | `git+https://github.com/markup-carve/carve-j…` | `00fed5fe` | 🔴 not a release | 3738 BEHIND 0.2.2, 3743 behind main |
+| `carve-conformance` | `carve` | `https://github.com/markup-carve/carve.git` | `d20ebd94` | 🔴 not a release | 3787 BEHIND 0.2.2, 3795 behind main |
+| `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#c5df77f658c80a…` | `c5df77f6` | 🔴 not a release | 3922 BEHIND 0.2.2, 3927 behind main |
+| `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#6d02fa7062dd03…` | `6d02fa70` | 🔴 not a release | 3782 BEHIND 0.2.2, 3787 behind main |
+| `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#a01cf96a2555e6…` | `a01cf96a` | 🔴 not a release | 3810 BEHIND 0.2.2, 3815 behind main |
+| `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#5001ebb049eda7…` | `5001ebb0` | 🔴 not a release | 3806 BEHIND 0.2.2, 3811 behind main |
+| `carve-proofs` | `carve` | `https://github.com/markup-carve/carve.git` | `d20ebd94` | 🔴 not a release | 3787 BEHIND 0.2.2, 3795 behind main |
+| `carve-proofs` | `carve-js` | `github:markup-carve/carve-js#c5df77f658c80a…` | `c5df77f6` | 🔴 not a release | 3922 BEHIND 0.2.2, 3927 behind main |
+| `carve-proofs` | `carve-js` | `github:markup-carve/carve-js#6d02fa7062dd03…` | `6d02fa70` | 🔴 not a release | 3782 BEHIND 0.2.2, 3787 behind main |
+| `carve-proofs` | `carve-js` | `github:markup-carve/carve-js#8fe00fd672e1d9…` | `8fe00fd6` | 🔴 not a release | 1 past 0.2.2, 3816 behind main |
+| `carve-proofs` | `carve-js` | `github:markup-carve/carve-js#5001ebb049eda7…` | `5001ebb0` | 🔴 not a release | 3806 BEHIND 0.2.2, 3811 behind main |
+| `carve-wysiwyg` | `carve-grammars` | `github:markup-carve/carve-grammars#ad1e48a4…` | `ad1e48a4` | 🔴 not a release (pending carve-wysiwyg#113) | 14 past v0.2.5, 2 behind main |
+| `unified-carve` | `carve-js` | `github:markup-carve/carve-js#33741febd8dfae…` | `33741feb` | 🔴 not a release (pending unified-carve#13) | 350 BEHIND 0.2.2, 355 behind main |
+| `wp-carve` | `carve-js` | `github:markup-carve/carve-js#33bec164be03af…` | `33bec164` | 🔴 not a release (pending wp-carve#282) | 5 past 0.2.2, 0 behind main |
+| `wp-carve` | `carve-grammars` | `github:markup-carve/carve-grammars#93438aa9…` | `93438aa9` | 🔴 not a release (pending wp-carve#282) | 16 past v0.2.5, 0 behind main |
 | `obsidian-carve` | `carve-grammars` | `carve-grammars` | - | 🟠 unpinned-vendor | vendored in scripts/no-git-dependencies.mjs, header names no commit |
 | `zed-carve` | `tree-sitter-carve` | `https://github.com/markup-carve/tree-sitter…` | - | 🟠 unpinned | no ref: tracks the default branch |
 | `carve-ast2-lab` | `carve-js` | `0.1.14` | `0.1.14` | 🟡 older release | latest release is 0.2.2 |
 | `carve-bench` | `carve-rs` | `=0.1.14` | `0.1.14` | 🟡 older release | latest release is 0.2.2 |
 | `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#130a0423658b74…` | `0.1.16` | 🟡 older release | the 0.1.16 tag; latest is 0.2.2 |
-| `carve-grammars` | `carve-js` | `0.2.1` | `0.2.1` | 🟡 older release | latest release is 0.2.2 |
 | `echo-carve` | `carve-rs` | `https://github.com/markup-carve/carve-rs.gi…` | `0.2.1` | 🟡 older release | the 0.2.1 tag; latest is 0.2.2 |
 | `unified-carve` | `carve-js` | `0.2.1` | `0.2.1` | 🟡 older release | latest release is 0.2.2 |
 | `zensical-carve-demo` | `carve-py` | `==0.2.1` | `0.2.1` | 🟡 older release | latest release is v0.2.2 |
@@ -683,6 +685,7 @@ flowchart LR
 | `carve-conformance` | `carve-js` | `github:markup-carve/carve-js#6362bba5a4502b…` | `0.2.2` | ✅ released | the tag itself |
 | `carve-css` | `carve-js` | `0.2.2` | `0.2.2` | ✅ released | pinned at the latest release |
 | `carve-grammars` | `carve` | `https://github.com/markup-carve/carve` | `0.2.2` | ✅ released | the tag itself |
+| `carve-grammars` | `carve-js` | `0.2.2` | `0.2.2` | ✅ released | pinned at the latest release |
 | `carve-js` | `carve` | `https://github.com/markup-carve/carve.git` | `0.2.2` | ✅ released | the tag itself |
 | `carve-latex` | `carve-js` | `0.2.2` | `0.2.2` | ✅ released | pinned at the latest release |
 | `carve-lsp` | `carve` | `https://github.com/markup-carve/carve.git` | `0.2.2` | ✅ released | the tag itself |
@@ -710,7 +713,7 @@ flowchart LR
 | `intellij-carve` | `carve` | `https://github.com/markup-carve/carve` | `0.2.2` | ✅ released | the tag itself |
 | `intellij-carve` | `carve-lsp` | `0.2.2` | `0.2.2` | ✅ released | pinned at the latest release |
 | `intellij-carve` | `carve-css` | `carve-css@c30d4270cb785f30674d4609f11a26345…` | `c30d4270` | ✅ released | vendored in src/main/resources/css/contrast.css, 0 past 0.2.2, 0 behind main |
-| `intellij-carve` | `carve-js` | `carve-js@6362bba5a4502bd70adb77e3bc13f217ad…` | `6362bba5` | ✅ released | vendored in src/main/resources/js/carve.iife.js, 0 past 0.2.2, 4 behind main |
+| `intellij-carve` | `carve-js` | `carve-js@6362bba5a4502bd70adb77e3bc13f217ad…` | `6362bba5` | ✅ released | vendored in src/main/resources/js/carve.iife.js, 0 past 0.2.2, 5 behind main |
 | `intellij-carve` | `carve-lsp` | `carve-lsp@d28a3e5b7608c2227a5051506364ff732…` | `d28a3e5b` | ✅ released | vendored in src/main/resources/lsp/server.js, 0 past v0.2.2, 0 behind main |
 | `intellij-carve` | `carve-grammars` | `carve-grammars@v0.2.5` | `v0.2.5` | ✅ released | vendored in src/main/resources/preview-assets/VENDOR.md, the v0.2.5 tag |
 | `obsidian-carve` | `carve-js` | `0.2.2` | `0.2.2` | ✅ released | pinned at the latest release |
